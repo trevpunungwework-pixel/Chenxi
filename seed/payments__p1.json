@@ -1,0 +1,1 @@
+{"ref": "PAY-260518-P1", "licence": "ae0450", "paidOn": "2026-05-18", "method": "Bank transfer", "due": 1800, "paid": 1800, "receipt": "R-10234", "periodStart": "2026-05-20", "nextDue": "2027-05-20", "notes": "", "sample": true, "createdAt": 1796232137339, "updatedAt": 1796232137339, "createdBy": null, "docs": [], "currency": "USD", "fx": null, "kind": "licence", "fine": ""}

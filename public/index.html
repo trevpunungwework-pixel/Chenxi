@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chenxi Compliance</title>
+<meta name="claude:search" content="A licence and compliance management system for a mining group. Teams track mine and SHEQ licences, renewal payments, regulatory fines, compliance checks, corrective actions, incidents, inspections, staff training, safety equipment, company assets and work documents across sites, with an attention list, monthly reports, CSV import, QR tags, an approvals queue and a hash-chained activity trail. A calm warm-toned operations console, similar to a GRC or permit-tracking tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1a1918);--panel:light-dark(#fff,#232220);--side:light-dark(#f1efe7,#141413);--ink:light-dark(#141413,#efede5);--mute:light-dark(#66655e,#a19f95);--line:light-dark(#e4e1d5,#36342f);--clay:light-dark(#b4522e,#e48d69);--clay-bg:light-dark(#f6e7de,#3a2820);--ok:light-dark(#2f6b45,#8cc7a0);--ok-bg:light-dark(#e2eee5,#1f3326);--warn:light-dark(#875800,#e9b961);--warn-bg:light-dark(#f6ebd1,#382d15);--bad:light-dark(#a3301f,#f19383);--bad-bg:light-dark(#f8e1dc,#3d211c);--serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--clay)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px}
+.brand b{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.1}
+.brand small{display:block;color:var(--mute);font-size:13px}
+.mark{width:34px;height:34px;flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav h4{margin:14px 8px 4px;font-size:13px;font-weight:500;color:var(--mute)}
+.nav a{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.nav a:hover{background:light-dark(#e8e5da,#24231f)}
+.nav a[aria-current]{background:var(--panel);box-shadow:inset 3px 0 0 var(--clay);font-weight:600}
+.nav .n{font-size:13px;background:var(--clay);color:#fff;border-radius:99px;padding:0 7px;line-height:20px}
+.nav .n.bad{background:var(--bad)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 8px;font-size:13px;color:var(--mute)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content}
+.lang button{border:0;background:none;padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.me{display:flex;gap:10px;align-items:center}.me img{width:28px;height:28px;border-radius:50%}
+.top{display:none}
+main{padding:28px clamp(16px,3.2vw,44px) 64px;max-width:1320px;width:100%}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.gs{position:relative;flex:1;min-width:220px;max-width:460px}
+.gs input{width:100%;height:42px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 14px 0 38px;font-size:16px}
+.gs svg{position:absolute;left:12px;top:12px;color:var(--mute)}
+.gres{position:absolute;top:48px;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0002;z-index:30;overflow:hidden}
+.gres button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;background:none;padding:10px 14px;min-height:44px;cursor:pointer}
+.gres button:hover,.gres button:focus{background:var(--bg)}
+.gres small{color:var(--mute)}
+.role{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap;display:flex;gap:14px;align-items:center}
+.role b{color:var(--ink);font-weight:600}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.sw input{width:36px;height:20px;appearance:none;background:var(--line);border-radius:99px;position:relative;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--panel);transition:left .15s}
+.sw input:checked{background:var(--ok)}.sw input:checked::after{left:18px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.note.info{background:var(--clay-bg);color:var(--clay)}
+@media(max-width:959px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:50;transform:translateX(-105%);transition:transform .2s}.side.open{transform:none;box-shadow:0 0 0 100vmax #0006}.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 14px}.top b{font-family:var(--serif);font-size:18px}.role{display:none}main{padding-top:18px}}
+</style>
+<div class="app">
+<aside class="side" id="side">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--ink)"/><path d="M7 24 L14 12 L18 18 L21 14 L27 24 Z" fill="var(--clay)"/><circle cx="23" cy="10" r="2.4" fill="var(--bg)"/></svg>
+    <div><b>Chenxi</b><small data-t="Compliance ledger">Compliance ledger</small></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-foot">
+    <div class="lang" role="group" aria-label="Language"><button id="lEn" aria-pressed="true">EN</button><button id="lZh" aria-pressed="false">中文</button></div>
+    <div class="me" id="me"></div>
+  </div>
+</aside>
+<div>
+  <div class="top"><button class="btn ghost ic" id="menu" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8"/></svg></button><b>Chenxi</b></div>
+  <main id="main">
+    <div class="bar">
+      <div class="gs"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 12l4 4" stroke="currentColor" stroke-width="1.6"/></svg><input id="gq" type="search" placeholder="Search licences, assets, fines…" autocomplete="off" aria-label="Search everything"><div class="gres" id="gres" hidden></div></div>
+      <div class="role" id="role"></div>
+    </div>
+    <div id="banner"></div>
+    <section id="view"><p style="color:var(--mute)">Loading…</p></section>
+  </main>
+</div>
+</div>
+
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:light-dark(#fff,#2a0f0a)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0f2418)}
+.btn.ic{padding:0;width:42px}
+.btn.sm{min-height:34px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.vh{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.vh h1{font-size:clamp(32px,4vw,44px)}
+.vh p{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:0 14px;min-height:44px;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--clay);font-weight:600}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tools input,.tools select,.fld input,.fld select,.fld textarea,.sub input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 12px;font-size:16px}
+@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools input{grid-column:1/-1}}
+.sum{font-size:14px;color:var(--mute);margin:0 0 10px}
+.sum b{color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th[aria-sort]{color:var(--ink)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover td{background:light-dark(#fbfaf6,#272623)}
+tbody tr:last-child td{border-bottom:0}
+td.strong{font-weight:600}
+.pill{display:inline-block;font-size:13px;line-height:1.35;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:500}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.mute{background:light-dark(#eeece4,#2e2d29);color:var(--mute)}.pill.clay{background:var(--clay-bg);color:var(--clay)}
+.empty{padding:44px 20px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:6px}
+.sample{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:end;margin-bottom:26px}
+.hero h1{font-size:clamp(32px,4.2vw,50px);line-height:1.05}
+.hero p{color:var(--mute);margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpi{background:var(--panel);padding:14px 12px;border:0;text-align:left;cursor:pointer;min-height:92px}
+.kpi:hover{background:var(--bg)}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.7vw,28px);white-space:nowrap;line-height:1.1;margin-top:4px}
+.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.sect{padding:20px 20px 16px}
+.sect h2{font-size:22px;margin-bottom:4px}
+.sect>p{color:var(--mute);font-size:14px;margin:0 0 14px}
+.mx td,.mx th{padding:10px 10px}.mx th{cursor:default}
+.mx td:first-child{font-weight:600;white-space:nowrap}
+.mx td small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;font-size:13px;color:var(--ink);text-align:left;min-height:32px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}.dot.mute{background:var(--line)}
+.tl{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:8px}
+.tl div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.tl i{display:block;width:100%;max-width:34px;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
+.tl .od i{background:var(--bad)}.tl .soon i{background:var(--clay)}
+.tl b{font-size:13px;font-weight:600}.tl span{font-size:12px;color:var(--mute);white-space:nowrap}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.feed li:first-child{border-top:0}
+.feed small{color:var(--mute);display:block}
+.feed button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.att h2{font-size:20px;margin:22px 0 8px;display:flex;gap:10px;align-items:baseline}
+.att h2 small{font-size:14px;color:var(--mute);font-weight:400}
+.att table td:first-child{font-weight:600}
+.rep{padding:22px}.rep h2{font-size:20px;margin:22px 0 8px}.rep h2:first-of-type{margin-top:0}
+.rep .stats{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 6px}.rep .stats div{min-width:120px}.rep .stats b{display:block;font-family:var(--serif);font-size:26px;font-weight:500}.rep .stats span{font-size:13px;color:var(--mute)}
+.rep tbody tr{cursor:default}
+@media(max-width:1100px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(7,minmax(0,1fr))}.tl div:nth-child(n+8){display:none}}
+</style>
+
+<style>
+.scrim{position:fixed;inset:0;background:#0005;z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--bg);z-index:61;display:flex;flex-direction:column;box-shadow:-12px 0 40px #0003}
+.dh{display:flex;gap:12px;align-items:start;justify-content:space-between;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px}.dh p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.db{flex:1;overflow:auto;padding:18px 22px 28px}
+.df{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 16px;margin:0 0 18px;font-size:15px}
+.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0;overflow-wrap:anywhere}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.w2{grid-column:1/-1}
+.fld label{font-size:14px;font-weight:500}
+.fld label i{color:var(--clay);font-style:normal}
+.fld textarea{min-height:88px;resize:vertical}
+.fld .err{color:var(--bad);font-size:13px}
+.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--bad)}
+.fld .hint{font-size:13px;color:var(--mute)}
+.pp{position:relative}.pp ul{list-style:none;margin:4px 0 0;padding:4px;position:absolute;left:0;right:0;top:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;z-index:5;box-shadow:0 10px 24px #0002}
+.pp li button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:none;padding:8px;border-radius:6px;cursor:pointer;min-height:40px;text-align:left}
+.pp li button:hover{background:var(--bg)}.pp img{width:22px;height:22px;border-radius:50%}
+.files{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.files li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-radius:8px;flex-wrap:wrap}
+.files ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.files small{color:var(--mute)}
+.files .sup{opacity:.55}
+.upl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.upl label.btn{position:relative;overflow:hidden}.upl label.btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ck{display:flex;flex-direction:column;gap:6px}
+.ck .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.ck .row input[type=text]{grid-column:1/-1;min-height:36px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{padding:6px 10px;min-height:36px;display:flex;align-items:center;cursor:pointer;font-size:13px;position:relative}
+.seg input{position:absolute;inset:0;opacity:0;margin:0}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+.seg label.f:has(input:checked){background:var(--bad)}
+.seg label.p:has(input:checked){background:var(--ok)}
+.qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.qr svg{width:120px;height:120px;background:#fff;padding:6px;border-radius:6px}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}}
+.hist{list-style:none;padding:0;margin:0;font-size:14px}
+.hist li{padding:8px 0;border-top:1px solid var(--line)}.hist small{color:var(--mute)}
+.h3{font-family:var(--serif);font-size:19px;margin:22px 0 8px}
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:70;background:#0006;padding:16px}
+.modal>div{background:var(--bg);border-radius:14px;padding:22px;width:min(440px,100%);box-shadow:0 20px 50px #0004}
+.modal h3{font-size:22px;margin-bottom:8px}.modal p{color:var(--mute);margin:0 0 14px}
+.modal textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel);font-size:16px;margin-bottom:14px}
+.modal .acts{justify-content:flex-end}
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:80;width:min(460px,calc(100vw - 32px))}
+.toast{background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:14px;box-shadow:0 10px 30px #0003}
+.toast button{border:0;background:none;color:var(--clay);font-weight:600;cursor:pointer;min-height:32px}
+.req{padding:16px 18px;margin-bottom:12px}
+.req header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+.req h3{font-size:19px}.req small{color:var(--mute)}
+.diff{width:100%;font-size:14px;margin:12px 0}.diff td{padding:6px 8px;cursor:default}.diff tr{cursor:default}
+.diff .was{color:var(--bad);text-decoration:line-through}.diff .now{color:var(--ok);font-weight:500}
+.imp table{font-size:13px}.imp td,.imp th{padding:6px 8px}.imp .bad td{background:var(--bad-bg)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;font-size:14px;align-items:center}
+.map select{min-height:38px;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:4px 8px}
+.setg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:22px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;font-size:14px}
+</style>
+<div id="layer"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/static/qrcode.min.js"></script>
+<script src="/static/shim.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const pd=s=>{if(!s||typeof s!=='string')return null;const[y,m,d]=s.split('-').map(Number);return y?new Date(y,(m||1)-1,d||1):null};
+const daysTo=s=>{const d=pd(s);return d?Math.round((d-pd(today()))/864e5):null};
+const addMonths=(s,n)=>{const d=pd(s);if(!d||!n)return'';d.setMonth(d.getMonth()+Number(n));return iso(d)};
+const addDays=(s,n)=>{const d=pd(s);if(!d||!n)return'';d.setDate(d.getDate()+Number(n));return iso(d)};
+const num=v=>v===''||v==null?null:Number(v);
+const fmtN=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const money=n=>n==null||n===''||isNaN(n)?'—':'$'+fmtN(n);
+const clean=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- language ---------- */
+let L='en';try{L=localStorage.getItem('cx.lang')||'en'}catch(e){}
+const ZH={
+'Compliance ledger':'合规台账','Overview':'总览','Attention':'待关注','Registers':'登记册','Licences':'许可证','Payments':'付款','Fines':'罚款','Compliance':'合规','Actions':'整改措施','Operations':'运营','SHE equipment':'安全环保设备','Incidents':'事故','Inspections':'检查','Training':'培训','Assets':'资产','Work documents':'工作文件','Control':'管控','Approvals':'审批','Activity':'活动记录','Reports':'报表','Sites & settings':'站点与设置',
+'Search licences, assets, fines…':'搜索许可证、资产、罚款…','Approver':'审批人','Contributor':'提交人','Viewer':'只读','You are':'您的角色','My sites':'我的站点','New':'新建','Export CSV':'导出 CSV','Import CSV':'导入 CSV','QR labels':'二维码标签','Search this list':'搜索此列表','All sites':'所有站点','All statuses':'所有状态','All':'全部','Mine':'采矿','SHEQ':'SHEQ','records':'条记录','of':'/','need action':'需处理','coming up':'需关注','new awaiting approval':'条新建待审批',
+'Edit':'编辑','Delete':'删除','Renew':'续期','Request change':'申请修改','Request removal':'申请删除','Save':'保存','Send for approval':'提交审批','Cancel':'取消','Close':'关闭','Approve':'批准','Reject':'驳回','Withdraw':'撤回','Undo':'撤销','Copy':'复制','Download':'下载','Create corrective action':'创建整改措施','New version':'新版本','Remove':'移除','Take photo':'拍照','Choose files':'选择文件','Verify chain':'验证链','Load older entries':'加载更早记录',
+'Status':'状态','Site':'站点','Notes':'备注','Owner':'负责人','Documents':'文件','Document expiry':'文件有效期','Created':'创建','Updated':'更新','Approved by':'批准人','History':'历史','Linked actions':'关联整改措施','Linked payments':'关联付款','Renewal chain':'续期记录','QR tag':'二维码标签','Score':'得分','Required':'必填',
+'Active':'有效','Expired':'已过期','Expiring soon':'即将到期','Superseded':'已被续期','Paid':'已付','Part-paid':'部分支付','Unpaid':'未付','Open':'未结','Overdue':'逾期','Under appeal':'申诉中','Resolved':'已解决','Compliant':'合规','Pending review':'待审核','Open order':'整改令','Missing':'缺失','Not applicable':'不适用','Review due':'待复核','Operational':'正常','Inspection due':'待检验','Under maintenance':'维护中','Faulty':'故障','Retired':'已报废','In use':'使用中','Maintenance':'维修','Storage':'存放','Disposed':'已处置','Pending':'待审批','Approved':'已批准','Rejected':'已驳回','Closed':'已关闭','In progress':'进行中','Due soon':'即将到期','Investigation open':'调查未开始','Under investigation':'调查中','Pass':'通过','Findings':'有发现项','Document expired':'文件已过期','No expiry date':'无到期日',
+'Licence':'许可证','Payment':'付款','Fine':'罚款','Compliance check':'合规检查','Corrective action':'整改措施','Equipment':'设备','Incident':'事故','Inspection':'检查','Training record':'培训记录','Asset':'资产','Work document':'工作文件',
+'Waiting for a decision':'等待审批','Your requests':'您的申请','Nothing waiting':'暂无待审批事项','Everything is current':'一切正常','created':'新建','updated':'更新','deleted':'删除','approved':'批准','rejected':'驳回','restored':'恢复','submitted':'提交','imported':'导入','renewed':'续期','Sites':'站点','Your department':'您的部门','Add site':'添加站点',
+'Register':'登记册','Licence number':'许可证编号','Permit type':'许可类型','EMA category':'EMA 类别','Issuing authority':'发证机关','Renewal cycle':'续期周期','Renewal fee (USD)':'续期费用（美元）','Issue date':'签发日期','Expiry date':'到期日期','EMA order number':'EMA 订单号','EMA invoice number':'EMA 发票号','Mine licence':'采矿许可证','SHEQ licence / permit':'SHEQ 许可证/许可','Mine licences and SHEQ permits for every site, with expiry tracking built in.':'各站点的采矿许可证与 SHEQ 许可，内置到期跟踪。','Filled from the renewal cycle; change it if the licence says otherwise.':'按续期周期自动填写；如许可证另有规定请修改。',
+'Pays for':'付款对象','Licence renewal':'许可证续期','Fine':'罚款','Currency':'币种','Rate (ZiG per USD)':'汇率（每美元 ZiG）','Date paid':'付款日期','Method':'方式','Bank transfer':'银行转账','Mobile money':'移动支付','Cash':'现金','Cheque':'支票','Amount due':'应付金额','Amount paid':'实付金额','Receipt number':'收据编号','Period starts':'周期开始','Next payment due':'下次付款日','Proof of payment':'付款凭证','Renewal and fine payments tied to the record they pay for, so nothing is keyed in twice.':'续期与罚款付款与其对应记录关联，无需重复录入。','Filled from the licence fee or the fine balance.':'按许可证费用或罚款余额自动填写。','Worked out from the licence renewal cycle.':'按许可证续期周期计算。',
+'Severity':'严重程度','Low':'低','Medium':'中','High':'高','What happened':'事由','Issued by':'出具机关','Fine amount':'罚款金额','Issued on':'出具日期','Pay by':'缴纳期限','Closed on':'关闭日期','Fine notice':'罚款通知','Regulatory fines and penalties, how long each has been open, and who owns it.':'监管罚款与处罚、未结天数及负责人。',
+'Category':'类别','Requirement':'要求','Applies to this site':'适用于此站点','Yes':'是','No':'否','Finding':'结论','Last checked':'上次检查','Next review':'下次复核','Evidence reference':'证据编号','Evidence file':'证据文件','Environmental':'环境','Health & safety':'健康与安全','Mining':'采矿','Labour':'劳工','Tax & levies':'税费','Community':'社区','Other':'其他','Every regulatory requirement per site, its evidence, and when it next needs review.':'各站点的每项监管要求、证据及下次复核时间。',
+'Title':'标题','Source':'来源','Due on':'截止日期','Evidence':'证据','Follow-up for fines, orders, incidents and inspection findings, each with an owner, a due date and proof it was closed.':'针对罚款、整改令、事故和检查发现项的跟进，每项有负责人、截止日期和关闭证据。',
+'Type':'类型','Serial / tag':'序列号/标签','Condition':'状况','Inspect every':'检验周期','Month':'每月','Quarter':'每季度','Six months':'每半年','Year':'每年','Last inspection':'上次检验','Next inspection':'下次检验','Responsible':'负责人','Inspection certificate':'检验证书','Fire safety':'消防','PPE':'个人防护','First aid':'急救','Gas detection':'气体检测','Environmental monitoring':'环境监测','Rescue':'救援','Safety, health and environment equipment, and the inspection each item is due for.':'安全、健康与环境设备及各项的检验到期情况。','Worked out from the last inspection.':'按上次检验日期计算。',
+'Occurred on':'发生日期','Injury':'人身伤害','Near miss':'未遂事故','Environmental release':'环境泄漏','Property damage':'财产损失','Security':'安保','Vehicle':'车辆','Description':'描述','People injured':'受伤人数','Lost-time days':'损工天数','Reported by':'报告人','Investigation':'调查','Not started':'未开始','Underway':'进行中','Root cause':'根本原因','Photos and reports':'照片与报告','Injuries, near misses, spills and other events, reported straight away by anyone on the team and investigated to a root cause.':'伤害、未遂事故、泄漏及其他事件，团队任何人可即时报告并调查至根本原因。',
+'Area':'区域','Workshop':'车间','Underground':'井下','Surface plant':'地面厂房','Explosives magazine':'炸药库','Offices & camp':'办公与营地','Inspector':'检查员','Date':'日期','Checklist':'检查清单','Findings':'发现项','Routine site inspections against a checklist, scored, with findings that turn into corrective actions.':'按清单进行的例行现场检查，评分并将发现项转为整改措施。',
+'Person':'人员','Course':'课程','Provider':'培训机构','Completed on':'完成日期','Valid for':'有效期','6 months':'6 个月','12 months':'12 个月','24 months':'24 个月','36 months':'36 个月','Does not expire':'长期有效','Expires':'到期','Certificate':'证书','Who is trained and certified for what, and when each certificate runs out.':'人员培训与资质情况及各证书到期时间。',
+'Make':'品牌','Model':'型号','Serial / registration':'序列号/车牌','Assigned to':'使用人','Department':'部门','Purchased':'购置日期','Value (USD)':'价值（美元）','Invoice or papers':'发票或证件','IT device':'IT 设备','Mine machinery':'矿山机械','Furniture':'家具','Company devices, vehicles and machinery, who holds each one, and where it is.':'公司设备、车辆与机械，使用人及所在地。',
+'Document':'文件','Reports and completed work, posted by anyone on the team and kept in one place.':'团队任何人发布的报告与已完成工作，集中保存。',
+'Code':'代码','Name':'名称','Region':'区域','In operation':'运营中','Admin':'行政','CSR':'企业社会责任','Mining & Technical Services':'采矿与技术服务','SHE':'安全健康环保','HR':'人力资源',
+'Site by site':'各站点状况','Each cell shows the worst thing open for that site in that register. Tap one to see the records.':'每个格子显示该站点在此登记册中最需处理的事项，点击查看记录。','What falls due, next 12 months':'未来 12 个月到期','Licence expiries, compliance reviews, inspections, training and actions, by month.':'许可证到期、合规复核、检验、培训与整改措施，按月统计。','Expired licences':'已过期许可证','Expiring in 60 days':'60 天内到期','Open fines':'未结罚款','Fees still owed':'待付费用','Compliance gaps':'合规缺口','Inspections due':'设备待检','Open incidents':'未结事故','Overdue actions':'逾期整改','licences across':'份许可证，覆盖','operating sites':'个运营站点','Today is':'今天是',
+'Changes from contributors wait here. Nothing reaches a register until an approver says yes.':'提交人的变更在此等待。审批人批准后才会写入登记册。','Who did what, and when. Every approver action and every contributor request is recorded, and each entry is chained to the one before it.':'谁在何时做了什么。记录每个审批操作与提交申请，每条记录与前一条链接。',
+'Everything that is overdue or coming up, in one list. Copy the digest to send it on.':'所有逾期和即将到期的事项，一目了然。复制摘要以便转发。','Overdue now':'已逾期','Next 7 days':'未来 7 天','Next 30 days':'未来 30 天','Next 90 days':'未来 90 天','Needs action, no date':'需处理（无日期）','Copy digest':'复制摘要','Nothing needs attention':'暂无需关注事项','Due':'截止','Record':'记录',
+'Monthly compliance report':'月度合规报告','A printable summary for a site and a month: licences, payments, fines, compliance, equipment, incidents, actions and training.':'按站点和月份的可打印摘要：许可证、付款、罚款、合规、设备、事故、整改与培训。','Download report':'下载报告','All sites combined':'所有站点汇总','Generated':'生成于',
+'One list of sites that every register links to, and the settings approvers control.':'所有登记册共用一份站点清单，以及审批人管理的设置。','Who can do what':'谁能做什么','Four-eyes approval':'双人审批','When on, approvers\' own additions and changes also wait for a different approver.':'开启后，审批人自己的新增和修改也需另一位审批人批准。','Exchange rate':'汇率','ZiG per USD, used when a payment or fine is recorded in ZiG.':'每美元兑 ZiG，用于以 ZiG 记录的付款或罚款。','App link for QR tags':'二维码链接地址','Sample data':'示例数据','Remove sample records':'清除示例记录','Which sites you work with. Turns on the "My sites" filter at the top.':'您负责的站点。用于顶部的“我的站点”筛选。',
+'This goes to an approver first. It joins the register once approved.':'保存后将提交给审批人，批准后才会写入登记册。','Saving…':'正在保存…','Saved':'已保存','Added':'已添加','Sent for approval':'已提交审批','Deleted':'已删除','Withdrawn':'已撤回','Choose…':'请选择','Type a name':'输入姓名','Enter a number':'请输入数字','This is already in use by another record':'已存在相同的值','Expiry date must be after the issue date':'到期日期必须晚于签发日期','Amount cannot be negative':'金额不能为负','Enter an amount above zero':'请输入大于零的金额','Answer at least one checklist item':'请至少回答一项检查项','Another approver must decide this':'需由另一位审批人决定','You don\'t have permission to do that.':'您没有执行此操作的权限。','The database is full. Delete old records to make room.':'数据库已满，请删除旧记录。','That record no longer exists':'此记录已不存在','Can\'t delete this yet':'暂时无法删除','Sample record':'示例记录','Loading…':'正在加载…','No matching records':'没有匹配的记录','Nothing here yet':'还没有记录','Try clearing the search or filters.':'请调整搜索或筛选条件。','Add the first one with the New button.':'点击“新建”添加第一条。','Includes sample records. An approver can clear them under Sites & settings.':'含示例记录，审批人可在“站点与设置”中清除。',
+'Import':'导入','Rows':'行','ready':'可导入','with errors':'有错误','Skip rows with errors':'跳过有错误的行','Create missing sites':'自动创建缺失站点','Column in your file':'文件中的列','Importing…':'正在导入…','Imported':'已导入','Choose a CSV file':'选择 CSV 文件','Field':'字段','Ignore':'忽略',
+'Chain verified':'链验证通过','Chain broken at':'链在此处断裂','entries':'条','Copied':'已复制','Renews':'续期自','Renewed by':'已被续期为','Version':'版本','Expires on':'到期日','expired':'已过期'};
+const t=s=>(L==='zh'&&ZH[s])||s;
+const tf=(s,o)=>t(s).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+Object.assign(ZH,{'Expired {n} d ago':'已过期 {n} 天','Expires in {n} d':'{n} 天后到期','Part-paid · {m} owed':'部分支付 · 欠 {m}','Overdue {n} d':'逾期 {n} 天','Open · due in {n} d':'未结 · {n} 天后到期','Review overdue {n} d':'复核逾期 {n} 天','Review in {n} d':'{n} 天后复核','Inspection overdue {n} d':'检验逾期 {n} 天','Inspection in {n} d':'{n} 天后检验','Due in {n} d':'{n} 天后截止','{n} findings':'{n} 项发现'});
+
+/* ---------- options ---------- */
+const CYCLES=[['monthly','Monthly',1],['quarterly','Quarterly',3],['biannual','Bi-annually',6],['annual','Annually',12],['oneoff','One-off',0],['asreq','As required',0]];
+Object.assign(ZH,{Monthly:'每月',Quarterly:'每季度','Bi-annually':'每半年',Annually:'每年','One-off':'一次性','As required':'按需'});
+const cycM=k=>(CYCLES.find(c=>c[0]===k)||[])[2]||0;
+const EMA=['EIA (Environmental Impact Assessment)','Air emissions','Hazardous substance storage & use','Hazardous substance importation','Solid waste','Effluent'];
+Object.assign(ZH,{'EIA (Environmental Impact Assessment)':'环评（EIA）','Air emissions':'大气排放','Hazardous substance storage & use':'危险物质储存与使用','Hazardous substance importation':'危险物质进口','Solid waste':'固体废物','Effluent':'废水'});
+const DEPTS=['Admin','CSR','Mining & Technical Services','SHE','HR','Security'];
+const AUTH=['Ministry of Mines and Mining Development','Environmental Management Agency (EMA)','Mines Inspectorate','Zimbabwe Revenue Authority (ZIMRA)','Local authority','NSSA'];
+const CUR=[['USD','USD'],['ZiG','ZiG']];
+const CHECKLISTS={
+ 'Workshop':['Fire extinguishers charged and tagged','Walkways clear and marked','Machine guards in place','Lifting gear inspected and tagged','Electrical panels closed and labelled','Flammables stored in cabinet','PPE worn by all workers','Spill kit stocked','First-aid kit stocked','Housekeeping acceptable'],
+ 'Underground':['Ventilation readings within limits','Ground support in good condition','Escape routes signed and clear','Self-rescuers available','Gas detector calibrated','Lighting adequate','Water drainage working','Communication to surface working','Explosives handled per procedure','Dust suppression active'],
+ 'Surface plant':['Conveyor guards fitted','Emergency stops tested','Dust levels acceptable','Noise zones marked and PPE worn','Tailings and effluent lines intact','Chemical storage bunded','Lock-out tag-out in use','Fire hoses and hydrants accessible','Housekeeping acceptable'],
+ 'Explosives magazine':['Magazine locked and access logged','Stock register matches count','Lightning protection intact','No vegetation within 10 m','Signage in place','Fire-fighting equipment present','Temperature acceptable'],
+ 'Offices & camp':['Fire extinguishers serviced','Emergency exits clear','Electrical cords safe','Drinking water tested','Kitchen hygiene acceptable','Waste segregated','First-aid kit stocked'],
+ 'Vehicle':['Tyres and brakes checked','Lights and indicators working','Seat belts working','Fire extinguisher in cab','First-aid kit in cab','Pre-start checklist completed','Load secured']};
+Object.assign(ZH,{Vehicle:'车辆'});
+
+const st=(k,l,tone)=>({k,l,tone});
+const sheq=r=>r.kind==='sheq';
+const isZiG=r=>r.currency==='ZiG';
+
+/* ---------- modules ---------- */
+const M={
+licences:{title:'Licences',one:'Licence',col:'licences',lede:'Mine licences and SHEQ permits for every site, with expiry tracking built in.',
+ tabs:[['all','All'],['mine','Mine'],['sheq','SHEQ']],tabKey:'kind',dueKey:'expires',
+ fields:[
+  {k:'kind',l:'Register',t:'select',req:1,opts:[['mine','Mine licence'],['sheq','SHEQ licence / permit']]},
+  {k:'number',l:'Licence number',t:'text',req:1,uniq:1,ph:'e.g. L100001856'},
+  {k:'site',l:'Site',t:'site',req:1},
+  {k:'permitType',l:'Permit type',t:'text',req:1,ph:'e.g. Exploration permit'},
+  {k:'emaCategory',l:'EMA category',t:'select',opts:EMA,show:sheq},
+  {k:'authority',l:'Issuing authority',t:'text',req:1,list:AUTH},
+  {k:'cycle',l:'Renewal cycle',t:'select',req:1,opts:CYCLES},
+  {k:'fee',l:'Renewal fee (USD)',t:'num',money:1},
+  {k:'issued',l:'Issue date',t:'date',req:1},
+  {k:'expires',l:'Expiry date',t:'date',req:1,hint:'Filled from the renewal cycle; change it if the licence says otherwise.'},
+  {k:'orderNo',l:'EMA order number',t:'text',ph:'MDSO…',show:sheq},
+  {k:'invoiceNo',l:'EMA invoice number',t:'text',ph:'MDIN…',show:sheq},
+  {k:'renews',t:'hidden'},{k:'superseded',t:'hidden'},
+  {k:'docs',l:'Documents',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['number','site','permitType','authority','expires','status'],
+ label:r=>r.number||'Licence',
+ status:r=>{if(r.superseded)return st('superseded',t('Superseded'),'mute');const d=daysTo(r.expires);if(d==null)return st('none',t('No expiry date'),'mute');if(d<0)return st('expired',tf('Expired {n} d ago',{n:-d}),'bad');if(d<=60)return st('due',tf('Expires in {n} d',{n:d}),'warn');return st('active',t('Active'),'ok')},
+ keys:[['active','Active'],['due','Expiring soon'],['expired','Expired'],['superseded','Superseded']],
+ auto:(v,k)=>({expires:(k==='issued'||k==='cycle')&&v.issued&&cycM(v.cycle)?addMonths(v.issued,cycM(v.cycle)):undefined}),
+ check:v=>v.issued&&v.expires&&v.expires<=v.issued?['expires','Expiry date must be after the issue date']:null},
+
+payments:{title:'Payments',one:'Payment',col:'payments',lede:'Renewal and fine payments tied to the record they pay for, so nothing is keyed in twice.',prefix:'PAY',
+ tabs:[['all','All'],['licence','Licences'],['fine','Fines']],tabKey:'kind',dueKey:'nextDue',
+ fields:[
+  {k:'kind',l:'Pays for',t:'select',req:1,opts:[['licence','Licence renewal'],['fine','Fine']]},
+  {k:'licence',l:'Licence',t:'licence',req:1,show:r=>r.kind!=='fine'},
+  {k:'fine',l:'Fine',t:'fine',req:1,show:r=>r.kind==='fine'},
+  {k:'currency',l:'Currency',t:'select',opts:CUR},
+  {k:'fx',l:'Rate (ZiG per USD)',t:'num',show:isZiG},
+  {k:'paidOn',l:'Date paid',t:'date',req:1},
+  {k:'method',l:'Method',t:'select',opts:['Bank transfer','Mobile money','Cash','Cheque']},
+  {k:'due',l:'Amount due',t:'num',money:1,hint:'Filled from the licence fee or the fine balance.'},
+  {k:'paid',l:'Amount paid',t:'num',money:1,req:1},
+  {k:'receipt',l:'Receipt number',t:'text',uniq:1,ph:'REC-…'},
+  {k:'periodStart',l:'Period starts',t:'date',show:r=>r.kind!=='fine'},
+  {k:'nextDue',l:'Next payment due',t:'date',hint:'Worked out from the licence renewal cycle.',show:r=>r.kind!=='fine'},
+  {k:'docs',l:'Proof of payment',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['ref','for','paidOn','paid','nextDue','status'],
+ label:r=>r.ref||'Payment',
+ status:r=>{const due=usd(r,'due')||0,p=usd(r,'paid')||0;if(p>0&&p>=due)return st('paid',t('Paid'),'ok');if(p>0)return st('part',tf('Part-paid · {m} owed',{m:money(due-p)}),'warn');return st('unpaid',t('Unpaid'),'bad')},
+ keys:[['paid','Paid'],['part','Part-paid'],['unpaid','Unpaid']],
+ auto:(v,k)=>{const o={};
+  if(k==='currency'&&v.currency==='ZiG'&&!v.fx&&CFG.rate)o.fx=CFG.rate;
+  if(v.kind==='fine'){const f=S.data.fines.find(x=>x.id===v.fine);if(k==='fine'&&f){const bal=Math.max(0,(usd(f,'amount')||0)-paidToward(f.id,D?.rec?.id));o.due=v.currency==='ZiG'&&(v.fx||CFG.rate)?Math.round(bal*(v.fx||CFG.rate)):bal}return o}
+  const lic=S.data.licences.find(x=>x.id===v.licence);
+  if(k==='licence'&&lic&&lic.fee!=null)o.due=v.currency==='ZiG'&&(v.fx||CFG.rate)?Math.round(lic.fee*(v.fx||CFG.rate)):lic.fee;
+  if(k==='paidOn'&&!v.periodStart)o.periodStart=v.paidOn;
+  const start=o.periodStart||v.periodStart;
+  if(['licence','paidOn','periodStart'].includes(k)&&lic&&start&&cycM(lic.cycle))o.nextDue=addMonths(start,cycM(lic.cycle));
+  return o},
+ check:v=>v.paid!=null&&v.paid<0?['paid','Amount cannot be negative']:v.due!=null&&v.due<0?['due','Amount cannot be negative']:v.currency==='ZiG'&&!(v.fx>0)?['fx','Enter a number']:v.nextDue&&v.periodStart&&v.nextDue<=v.periodStart?['nextDue','Expiry date must be after the issue date']:null},
+
+fines:{title:'Fines',one:'Fine',col:'fines',lede:'Regulatory fines and penalties, how long each has been open, and who owns it.',prefix:'FIN',dueKey:'dueOn',
+ fields:[
+  {k:'site',l:'Site',t:'site',req:1},
+  {k:'severity',l:'Severity',t:'select',opts:['Low','Medium','High'],req:1},
+  {k:'description',l:'What happened',t:'area',req:1,w:2,ph:'e.g. Effluent discharge above permitted limit'},
+  {k:'authority',l:'Issued by',t:'text',list:AUTH},
+  {k:'currency',l:'Currency',t:'select',opts:CUR},
+  {k:'fx',l:'Rate (ZiG per USD)',t:'num',show:isZiG},
+  {k:'amount',l:'Fine amount',t:'num',money:1,req:1},
+  {k:'issuedOn',l:'Issued on',t:'date',req:1},
+  {k:'dueOn',l:'Pay by',t:'date'},
+  {k:'state',l:'Status',t:'select',req:1,opts:[['open','Open'],['appeal','Under appeal'],['resolved','Resolved']]},
+  {k:'closedOn',l:'Closed on',t:'date'},
+  {k:'owner',l:'Owner',t:'person'},
+  {k:'docs',l:'Fine notice',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['site','description','severity','amount','dueOn','status'],
+ label:r=>(r.ref?r.ref+' · ':'')+(r.description||'Fine').slice(0,48),
+ status:r=>{if(r.state==='resolved')return st('resolved',t('Resolved'),'ok');if(paidToward(r.id)>=(usd(r,'amount')||0)&&usd(r,'amount')>0)return st('paid',t('Paid'),'ok');if(r.state==='appeal')return st('appeal',t('Under appeal'),'warn');const d=daysTo(r.dueOn);if(d!=null&&d<0)return st('overdue',tf('Overdue {n} d',{n:-d}),'bad');return st('open',d!=null?tf('Open · due in {n} d',{n:d}):t('Open'),'warn')},
+ keys:[['open','Open'],['overdue','Overdue'],['appeal','Under appeal'],['paid','Paid'],['resolved','Resolved']],
+ auto:(v,k)=>({closedOn:k==='state'&&v.state==='resolved'&&!v.closedOn?today():undefined,fx:k==='currency'&&v.currency==='ZiG'&&!v.fx&&CFG.rate?CFG.rate:undefined}),
+ check:v=>v.amount!=null&&v.amount<=0?['amount','Enter an amount above zero']:v.currency==='ZiG'&&!(v.fx>0)?['fx','Enter a number']:v.dueOn&&v.issuedOn&&v.dueOn<v.issuedOn?['dueOn','Expiry date must be after the issue date']:v.state==='resolved'&&!v.closedOn?['closedOn','Required']:null,
+ actionable:1},
+
+compliance:{title:'Compliance',one:'Compliance check',col:'compliance',lede:'Every regulatory requirement per site, its evidence, and when it next needs review.',dueKey:'reviewDate',
+ fields:[
+  {k:'site',l:'Site',t:'site',req:1},
+  {k:'category',l:'Category',t:'select',req:1,opts:['Environmental','Health & safety','Mining','Labour','Tax & levies','Community','Other']},
+  {k:'requirement',l:'Requirement',t:'text',req:1,w:2,ph:'e.g. Quarterly water analysis'},
+  {k:'applicable',l:'Applies to this site',t:'select',opts:[['yes','Yes'],['no','No']]},
+  {k:'state',l:'Finding',t:'select',req:1,opts:[['compliant','Compliant'],['review','Pending review'],['order','Open order'],['missing','Missing']]},
+  {k:'lastChecked',l:'Last checked',t:'date'},
+  {k:'reviewDate',l:'Next review',t:'date'},
+  {k:'owner',l:'Owner',t:'person'},
+  {k:'evidenceRef',l:'Evidence reference',t:'text'},
+  {k:'docs',l:'Evidence file',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['site','category','requirement','reviewDate','owner','status'],
+ label:r=>r.requirement||'Compliance check',
+ status:r=>{if(r.applicable==='no')return st('na',t('Not applicable'),'mute');if(r.state==='missing')return st('missing',t('Missing'),'bad');if(r.state==='order')return st('order',t('Open order'),'bad');const d=daysTo(r.reviewDate);if(d!=null&&d<0)return st('overdue',tf('Review overdue {n} d',{n:-d}),'bad');if(r.state==='review')return st('review',t('Pending review'),'warn');if(d!=null&&d<=30)return st('due',tf('Review in {n} d',{n:d}),'warn');return st('ok',t('Compliant'),'ok')},
+ keys:[['ok','Compliant'],['due','Review due'],['review','Pending review'],['overdue','Overdue'],['order','Open order'],['missing','Missing'],['na','Not applicable']],
+ check:v=>v.reviewDate&&v.lastChecked&&v.reviewDate<v.lastChecked?['reviewDate','Expiry date must be after the issue date']:null,
+ actionable:1},
+
+actions:{title:'Actions',one:'Corrective action',col:'actions',lede:'Follow-up for fines, orders, incidents and inspection findings, each with an owner, a due date and proof it was closed.',prefix:'ACT',dueKey:'dueOn',
+ fields:[
+  {k:'title',l:'Title',t:'text',req:1,w:2,ph:'e.g. Install dust suppression on the haul road'},
+  {k:'site',l:'Site',t:'site',req:1},
+  {k:'source',l:'Source',t:'text',ph:'e.g. FIN-261201-F2'},
+  {k:'srcMod',t:'hidden'},{k:'srcId',t:'hidden'},
+  {k:'owner',l:'Owner',t:'person',req:1},
+  {k:'dueOn',l:'Due on',t:'date',req:1},
+  {k:'state',l:'Status',t:'select',req:1,opts:[['open','Open'],['progress','In progress'],['closed','Closed']]},
+  {k:'closedOn',l:'Closed on',t:'date'},
+  {k:'docs',l:'Evidence',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['title','site','owner','dueOn','status'],
+ label:r=>r.title||'Action',
+ status:r=>{if(r.state==='closed')return st('closed',t('Closed'),'ok');const d=daysTo(r.dueOn);if(d!=null&&d<0)return st('overdue',tf('Overdue {n} d',{n:-d}),'bad');if(d!=null&&d<=7)return st('due',tf('Due in {n} d',{n:d}),'warn');return st(r.state==='progress'?'progress':'open',t(r.state==='progress'?'In progress':'Open'),'warn')},
+ keys:[['open','Open'],['progress','In progress'],['due','Due soon'],['overdue','Overdue'],['closed','Closed']],
+ auto:(v,k)=>({closedOn:k==='state'&&v.state==='closed'&&!v.closedOn?today():undefined}),
+ check:v=>v.state==='closed'&&!v.closedOn?['closedOn','Required']:null},
+
+equipment:{title:'SHE equipment',one:'Equipment',col:'equipment',lede:'Safety, health and environment equipment, and the inspection each item is due for.',dueKey:'nextInspection',qr:1,
+ fields:[
+  {k:'name',l:'Equipment',t:'text',req:1,ph:'e.g. 9 kg DCP fire extinguisher'},
+  {k:'category',l:'Type',t:'select',req:1,opts:['Fire safety','PPE','First aid','Gas detection','Environmental monitoring','Rescue','Other']},
+  {k:'site',l:'Site',t:'site',req:1},
+  {k:'serial',l:'Serial / tag',t:'text',uniq:1},
+  {k:'condition',l:'Condition',t:'select',req:1,opts:['Operational','Under maintenance','Faulty','Retired']},
+  {k:'interval',l:'Inspect every',t:'select',opts:[['30','Month'],['91','Quarter'],['182','Six months'],['365','Year']]},
+  {k:'lastInspection',l:'Last inspection',t:'date'},
+  {k:'nextInspection',l:'Next inspection',t:'date',hint:'Worked out from the last inspection.'},
+  {k:'owner',l:'Responsible',t:'person'},
+  {k:'docs',l:'Inspection certificate',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['name','category','site','nextInspection','status'],
+ label:r=>r.name||'Equipment',
+ status:r=>{if(r.condition==='Retired')return st('retired',t('Retired'),'mute');if(r.condition==='Faulty')return st('faulty',t('Faulty'),'bad');const d=daysTo(r.nextInspection);if(d!=null&&d<0)return st('overdue',tf('Inspection overdue {n} d',{n:-d}),'bad');if(r.condition==='Under maintenance')return st('maint',t('Under maintenance'),'warn');if(d!=null&&d<=14)return st('due',tf('Inspection in {n} d',{n:d}),'warn');return st('ok',t('Operational'),'ok')},
+ keys:[['ok','Operational'],['due','Inspection due'],['overdue','Overdue'],['maint','Under maintenance'],['faulty','Faulty'],['retired','Retired']],
+ auto:(v,k)=>({nextInspection:(k==='lastInspection'||k==='interval')&&v.lastInspection&&v.interval?addDays(v.lastInspection,v.interval):undefined}),
+ check:v=>v.nextInspection&&v.lastInspection&&v.nextInspection<v.lastInspection?['nextInspection','Expiry date must be after the issue date']:null},
+
+incidents:{title:'Incidents',one:'Incident',col:'incidents',lede:'Injuries, near misses, spills and other events, reported straight away by anyone on the team and investigated to a root cause.',prefix:'INC',direct:1,
+ fields:[
+  {k:'occurredOn',l:'Occurred on',t:'date',req:1},
+  {k:'site',l:'Site',t:'site',req:1},
+  {k:'type',l:'Type',t:'select',req:1,opts:['Injury','Near miss','Environmental release','Property damage','Security','Vehicle','Other']},
+  {k:'severity',l:'Severity',t:'select',req:1,opts:['Low','Medium','High']},
+  {k:'description',l:'Description',t:'area',req:1,w:2},
+  {k:'injuries',l:'People injured',t:'num'},
+  {k:'lostDays',l:'Lost-time days',t:'num'},
+  {k:'reportedBy',l:'Reported by',t:'person'},
+  {k:'investigation',l:'Investigation',t:'select',req:1,opts:[['open','Not started'],['underway','Underway'],['closed','Closed']]},
+  {k:'rootCause',l:'Root cause',t:'area',w:2},
+  {k:'docs',l:'Photos and reports',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['ref','occurredOn','site','type','severity','status'],
+ label:r=>(r.ref?r.ref+' · ':'')+(r.type||'Incident'),
+ status:r=>r.investigation==='closed'?st('closed',t('Closed'),'ok'):r.investigation==='underway'?st('underway',t('Under investigation'),'warn'):st('open',t('Investigation open'),'bad'),
+ keys:[['open','Investigation open'],['underway','Under investigation'],['closed','Closed']],
+ check:v=>v.occurredOn>today()?['occurredOn','Enter a number']:null,
+ actionable:1},
+
+inspections:{title:'Inspections',one:'Inspection',col:'inspections',lede:'Routine site inspections against a checklist, scored, with findings that turn into corrective actions.',prefix:'INS',
+ fields:[
+  {k:'site',l:'Site',t:'site',req:1},
+  {k:'area',l:'Area',t:'select',req:1,opts:Object.keys(CHECKLISTS)},
+  {k:'inspector',l:'Inspector',t:'person',req:1},
+  {k:'date',l:'Date',t:'date',req:1},
+  {k:'items',l:'Checklist',t:'checklist',tpl:'area',w:2},
+  {k:'findings',l:'Findings',t:'area',w:2},
+  {k:'docs',l:'Photos and reports',t:'files',w:2}],
+ cols:['date','site','area','inspector','score','status'],
+ label:r=>[r.area,r.date].filter(Boolean).join(' · ')||'Inspection',
+ status:r=>{const f=(r.items||[]).filter(i=>i.ok==='fail').length;return f?st('findings',tf('{n} findings',{n:f}),'warn'):st('pass',t('Pass'),'ok')},
+ keys:[['pass','Pass'],['findings','Findings']],
+ check:v=>(v.items||[]).some(i=>i.ok)?null:['items','Answer at least one checklist item'],
+ actionable:1},
+
+training:{title:'Training',one:'Training record',col:'training',lede:'Who is trained and certified for what, and when each certificate runs out.',dueKey:'expires',
+ fields:[
+  {k:'person',l:'Person',t:'person',req:1},
+  {k:'course',l:'Course',t:'text',req:1,ph:'e.g. First aid level 2'},
+  {k:'provider',l:'Provider',t:'text'},
+  {k:'site',l:'Site',t:'site'},
+  {k:'completedOn',l:'Completed on',t:'date',req:1},
+  {k:'validity',l:'Valid for',t:'select',opts:[['6','6 months'],['12','12 months'],['24','24 months'],['36','36 months'],['0','Does not expire']]},
+  {k:'expires',l:'Expires',t:'date'},
+  {k:'docs',l:'Certificate',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['person','course','site','expires','status'],
+ label:r=>[pName(r.person),r.course].filter(Boolean).join(' · ')||'Training',
+ status:r=>{if(!r.expires)return st('active',t('Active'),'ok');const d=daysTo(r.expires);if(d<0)return st('expired',tf('Expired {n} d ago',{n:-d}),'bad');if(d<=60)return st('due',tf('Expires in {n} d',{n:d}),'warn');return st('active',t('Active'),'ok')},
+ keys:[['active','Active'],['due','Expiring soon'],['expired','Expired']],
+ auto:(v,k)=>({expires:(k==='completedOn'||k==='validity')&&v.completedOn?(Number(v.validity)?addMonths(v.completedOn,v.validity):''):undefined})},
+
+assets:{title:'Assets',one:'Asset',col:'assets',lede:'Company devices, vehicles and machinery, who holds each one, and where it is.',prefix:'AST',qr:1,
+ fields:[
+  {k:'name',l:'Asset',t:'text',req:1,ph:'e.g. Dell Latitude 5420'},
+  {k:'category',l:'Category',t:'select',req:1,opts:['IT device','Vehicle','Mine machinery','Furniture','Other']},
+  {k:'make',l:'Make',t:'text'},{k:'model',l:'Model',t:'text'},
+  {k:'serial',l:'Serial / registration',t:'text',req:1,uniq:1},
+  {k:'site',l:'Site',t:'site'},
+  {k:'holder',l:'Assigned to',t:'person'},
+  {k:'dept',l:'Department',t:'select',opts:DEPTS},
+  {k:'state',l:'Status',t:'select',req:1,opts:['In use','Maintenance','Storage','Disposed']},
+  {k:'purchased',l:'Purchased',t:'date'},
+  {k:'value',l:'Value (USD)',t:'num',money:1},
+  {k:'docs',l:'Invoice or papers',t:'files',w:2},
+  {k:'notes',l:'Notes',t:'area',w:2}],
+ cols:['name','category','serial','holder','site','status'],
+ label:r=>r.name||'Asset',
+ status:r=>({'In use':st('use',t('In use'),'ok'),'Maintenance':st('maint',t('Maintenance'),'warn'),'Storage':st('store',t('Storage'),'mute'),'Disposed':st('gone',t('Disposed'),'mute')})[r.state]||st('use',t('In use'),'ok'),
+ keys:[['use','In use'],['maint','Maintenance'],['store','Storage'],['gone','Disposed']],
+ check:v=>v.value!=null&&v.value<0?['value','Amount cannot be negative']:null},
+
+works:{title:'Work documents',one:'Work document',col:'works',direct:1,lede:'Reports and completed work, posted by anyone on the team and kept in one place.',
+ fields:[
+  {k:'title',l:'Title',t:'text',req:1,w:2,ph:'e.g. Weekly safety report, week 51'},
+  {k:'dept',l:'Department',t:'select',opts:DEPTS},
+  {k:'site',l:'Site',t:'site'},
+  {k:'docs',l:'Document',t:'files',w:2},
+  {k:'notes',l:'Description',t:'area',w:2}],
+ cols:['title','dept','createdBy','createdAt','docs'],
+ label:r=>r.title||'Work document',
+ status:()=>null},
+
+sites:{title:'Sites',one:'Site',col:'sites',
+ fields:[
+  {k:'code',l:'Code',t:'text',req:1,uniq:1,ph:'e.g. S1'},
+  {k:'name',l:'Name',t:'text',req:1,uniq:1,ph:'e.g. Peak Mine'},
+  {k:'region',l:'Region',t:'text'},
+  {k:'active',l:'In operation',t:'select',opts:[['yes','Yes'],['no','No']]}],
+ cols:['code','name','region','status'],
+ label:r=>r.name||'Site',
+ status:r=>r.active==='no'?st('closed',t('Closed'),'mute'):st('active',t('Active'),'ok')}
+};
+const REG=['licences','payments','fines','compliance','actions','equipment','incidents','inspections','training','assets','works','sites'];
+const MOD_ONE=k=>t(M[k]?.one||k);
+
+/* ---------- state ---------- */
+const S={route:'overview',data:{},loaded:{},people:{},reqs:{},audit:[],auditOld:[],f:{},sort:{},role:'viewer',uid:null,ready:false,open:null,mySites:false};
+REG.forEach(k=>{S.data[k]=[];S.f[k]={q:'',site:'',status:'',tab:'all'}});
+const DEFAULT_URL=window.__standalone?location.origin+'/':'https://claude.ai/artifact/BJsQeSJYhtSVWK6LwEghek';
+const CFG={rate:null,fourEyes:false,appUrl:DEFAULT_URL};
+let db=null,user=null,assets=null,dl=null,D=null;
+const NAMES={};let nameBusy=false;
+const pid=v=>typeof v==='string'&&v.startsWith('u:')?v.slice(2):null;
+const pName=v=>{const id=pid(v);return id?(NAMES[id]||'Someone'):(v||'—')};
+const uName=id=>id?(NAMES[id]||'Someone'):'—';
+const siteName=id=>{const s=S.data.sites.find(x=>x.id===id);return s?s.name:(id?'Unknown site':'—')};
+const licLabel=id=>{const l=S.data.licences.find(x=>x.id===id);return l?l.number:(id?'Deleted licence':'—')};
+const fineLabel=id=>{const f=S.data.fines.find(x=>x.id===id);return f?M.fines.label(f):(id?'Deleted fine':'—')};
+const allReqs=()=>Object.values(S.reqs).flat();
+const pending=()=>allReqs().filter(r=>r.status==='pending');
+const usd=(r,k)=>{const v=Number(r?.[k]);if(isNaN(v)||r?.[k]==null||r?.[k]==='')return null;return r.currency==='ZiG'?(r.fx>0?v/r.fx:null):v};
+const paidToward=(fineId,except)=>S.data.payments.filter(p=>p.kind==='fine'&&p.fine===fineId&&p.id!==except).reduce((a,p)=>a+(usd(p,'paid')||0),0);
+const amt=(r,k)=>r[k]==null||r[k]===''?'—':r.currency==='ZiG'?'ZiG '+fmtN(r[k])+(usd(r,k)!=null?' (≈'+money(usd(r,k))+')':''):money(r[k]);
+const docsOf=r=>Array.isArray(r.docs)?r.docs:(r.doc?.id?[{...r.doc,v:1,at:r.createdAt}]:[]);
+const liveDocs=r=>docsOf(r).filter(d=>!d.superseded);
+const docExpired=r=>liveDocs(r).some(d=>d.expires&&daysTo(d.expires)<0);
+const mySiteSet=()=>new Set(S.people[S.uid]?.sites||[]);
+const inMySites=r=>{if(!S.mySites)return true;const set=mySiteSet();if(!set.size)return true;if(r.site)return set.has(r.site);if(r.licence){const l=S.data.licences.find(x=>x.id===r.licence);return l?set.has(l.site):true}if(r.fine){const f=S.data.fines.find(x=>x.id===r.fine);return f?set.has(f.site):true}return true};
+function statusOf(mk,r){const s=M[mk].status(r);if(s&&s.tone==='ok'&&docExpired(r))return st('docexp',t('Document expired'),'warn');return s}
+
+async function names(ids){
+ if(!user)return;const need=[...new Set(ids.filter(Boolean))].filter(i=>!(i in NAMES));
+ if(!need.length||nameBusy)return;nameBusy=true;
+ try{const ps=await user.profiles(need);for(const i of need)NAMES[i]=ps[i]?.name||'Someone'}catch(e){}
+ nameBusy=false;schedule();
+}
+function idsIn(rows){const out=[];for(const r of rows)for(const [k,v] of Object.entries(r)){if(['createdBy','updatedBy','approvedBy','by','decidedBy','requestedBy'].includes(k))out.push(v);const p=pid(v);if(p)out.push(p);if(k==='docs'&&Array.isArray(v))v.forEach(d=>out.push(d.by))}return out}
+
+/* ---------- formatting ---------- */
+const loc=()=>L==='zh'?'zh-CN':'en-GB';
+const fmtD=s=>{const d=pd(s);return d?d.toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}):'—'};
+const fmtT=ms=>ms?new Date(ms).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const ago=ms=>{if(!ms)return'';const s=(Date.now()-ms)/1e3;if(s<90)return L==='zh'?'刚刚':'just now';if(s<5400)return Math.round(s/60)+(L==='zh'?' 分钟前':' min ago');if(s<129600)return Math.round(s/3600)+(L==='zh'?' 小时前':' h ago');return fmtT(ms)};
+const optLabel=(f,v)=>{for(const o of f.opts||[]){const[a,b]=Array.isArray(o)?o:[o,o];if(String(a)===String(v))return t(b)}return v};
+const fieldOf=(mk,k)=>M[mk].fields.find(f=>f.k===k);
+const score=r=>{const it=(r.items||[]).filter(i=>i.ok&&i.ok!=='na');const p=it.filter(i=>i.ok==='pass').length;return it.length?Math.round(p/it.length*100)+'% ('+p+'/'+it.length+')':'—'};
+function plain(mk,r,k){
+ if(k==='status'){const s=statusOf(mk,r);return s?s.l:''}
+ if(k==='createdBy')return uName(r.createdBy);if(k==='createdAt')return fmtT(r.createdAt);if(k==='ref')return r.ref||'—';
+ if(k==='score')return score(r);if(k==='for')return r.kind==='fine'?fineLabel(r.fine):licLabel(r.licence);
+ const f=fieldOf(mk,k),v=r[k];if(!f)return v??'';
+ if(f.t==='files'){const d=liveDocs(r);return d.length?d.map(x=>x.name).join(', '):'—'}
+ if(v==null||v==='')return'—';
+ if(f.t==='site')return siteName(v);if(f.t==='licence')return licLabel(v);if(f.t==='fine')return fineLabel(v);if(f.t==='person')return pName(v);
+ if(f.t==='date')return fmtD(v);if(f.t==='num')return f.money?amt(r,k):String(v);
+ if(f.t==='select')return optLabel(f,v);if(f.t==='checklist')return score(r);return String(v);
+}
+function cellHTML(mk,r,k){
+ if(k==='status'){const s=statusOf(mk,r);return s?`<span class="pill ${s.tone}">${esc(s.l)}</span>`:''}
+ const f=fieldOf(mk,k);
+ if(f&&f.t==='files'){const d=liveDocs(r);return d.length?d.slice(0,2).map(x=>`<a href="/_blob/${esc(x.id)}" target="_blank" rel="noopener" data-stop>${esc(x.name)}</a>`).join('<br>')+(d.length>2?`<br><small style="color:var(--mute)">+${d.length-2}</small>`:''):'—'}
+ if(k==='for'){if(r.kind==='fine'){const f=S.data.fines.find(x=>x.id===r.fine);return f?`${esc(f.ref||'Fine')}<br><small style="color:var(--mute)">${esc(siteName(f.site))}</small>`:'—'}const l=S.data.licences.find(x=>x.id===r.licence);return l?`${esc(l.number)}<br><small style="color:var(--mute)">${esc(siteName(l.site))}</small>`:'—'}
+ return esc(plain(mk,r,k));
+}
+const colLabel=(mk,k)=>k==='status'?t('Status'):k==='ref'?'Ref':k==='score'?t('Score'):k==='for'?t('Pays for'):k==='createdBy'?(L==='zh'?'提交人':'Posted by'):k==='createdAt'?(L==='zh'?'日期':'Posted'):t(fieldOf(mk,k)?.l||k);
+function sortVal(mk,r,k){
+ if(k==='status'){const s=statusOf(mk,r);return s?['bad','warn','ok','mute'].indexOf(s.tone)+s.l:''}
+ const f=fieldOf(mk,k),v=r[k];if(f?.t==='num')return usd(r,k)||0;if(f?.t==='date'||k==='createdAt')return v||'';return plain(mk,r,k).toLowerCase();
+}
+
+/* ---------- shell ---------- */
+const NAV=[['Overview',[['overview','Overview'],['attention','Attention']]],['Registers',[['licences','Licences'],['payments','Payments'],['fines','Fines'],['compliance','Compliance'],['actions','Actions']]],['Operations',[['equipment','SHE equipment'],['incidents','Incidents'],['inspections','Inspections'],['training','Training'],['assets','Assets'],['works','Work documents']]],['Control',[['approvals','Approvals'],['activity','Activity'],['reports','Reports'],['sites','Sites & settings']]]];
+function attnCount(){let n=0;for(const k of REG){if(k==='sites')continue;for(const r of S.data[k]){if(!inMySites(r))continue;const s=statusOf(k,r);if(s&&s.tone==='bad')n++}}return n}
+function shell(){
+ const bad=attnCount(),pn=pending().length;
+ $('#nav').innerHTML=NAV.map(([g,items])=>(g==='Overview'?'':`<h4>${esc(t(g))}</h4>`)+items.map(([k,l])=>`<a href="#${k}" ${S.route===k?'aria-current="page"':''}>${esc(t(l))}${k==='approvals'&&pn?`<span class="n">${pn}</span>`:k==='attention'&&bad?`<span class="n bad">${bad}</span>`:''}</a>`).join('')).join('');
+ if(window.__standalone)$('#nav').insertAdjacentHTML('beforeend',`<h4>${esc(L==='zh'?'账户':'Account')}</h4>${S.role==='approver'?`<a href="/users">${esc(L==='zh'?'用户管理':'Users')}</a>`:''}<a href="/password">${esc(L==='zh'?'修改密码':'Change password')}</a><a href="/logout">${esc(L==='zh'?'退出登录':'Log out')}</a>`);
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('#gq').placeholder=t('Search licences, assets, fines…');
+ $('#lEn').setAttribute('aria-pressed',L==='en');$('#lZh').setAttribute('aria-pressed',L==='zh');
+ document.documentElement.lang=L==='zh'?'zh-CN':'en';
+ const rl={approver:'Approver',contributor:'Contributor',viewer:'Viewer'}[S.role];
+ $('#role').innerHTML=`${mySiteSet().size?`<label class="sw"><input type="checkbox" id="mySw" ${S.mySites?'checked':''}>${esc(t('My sites'))}</label>`:''}<span>${esc(t('You are'))} <b>${esc(t(rl))}</b></span>`;
+ const sw=$('#mySw');if(sw)sw.onchange=()=>{S.mySites=sw.checked;try{localStorage.setItem('cx.my',S.mySites?'1':'')}catch(e){}build()};
+}
+function setLang(l){L=l;try{localStorage.setItem('cx.lang',l)}catch(e){}shell();build()}
+$('#lEn').onclick=()=>setLang('en');$('#lZh').onclick=()=>setLang('zh');
+$('#menu').onclick=()=>$('#side').classList.toggle('open');
+$('#nav').addEventListener('click',()=>$('#side').classList.remove('open'));
+try{S.mySites=!!localStorage.getItem('cx.my')}catch(e){}
+
+/* ---------- routing ---------- */
+const ROUTES=['overview','attention',...REG.filter(k=>k!=='sites'),'approvals','activity','reports','sites'];
+function route(){const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-([A-Za-z0-9_.~:@+-]+)$/);
+ if(ROUTES.includes(h))S.route=h;else if(m&&M[m[1]]){S.route=m[1];S.open={mk:m[1],id:m[2]}}else S.route='overview';
+ if($('#layer').innerHTML)closeLayer();shell();build();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+let raf=0;function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;shell();fill();if(S.open&&S.loaded[S.open.mk]){const o=S.open;S.open=null;openDetail(o.mk,o.id)}})}
+
+/* ---------- views ---------- */
+function build(){
+ const v=$('#view'),r=S.route;
+ if(r==='overview')v.innerHTML=ovBuild();
+ else if(r==='attention')v.innerHTML=attBuild();
+ else if(r==='approvals')v.innerHTML=`<header class="vh"><div><h1>${esc(t('Approvals'))}</h1><p>${esc(t('Changes from contributors wait here. Nothing reaches a register until an approver says yes.'))}${CFG.fourEyes?' '+esc(L==='zh'?'已开启双人审批。':'Four-eyes approval is on.'):''}</p></div></header><div id="apList"></div>`;
+ else if(r==='activity')v.innerHTML=actBuild();
+ else if(r==='reports')v.innerHTML=repBuild();
+ else if(r==='sites')v.innerHTML=sitesBuild();
+ else v.innerHTML=listBuild(r);
+ bindView();fill();
+}
+function fill(){const r=S.route;if(r==='overview')ovFill();else if(r==='attention')attFill();else if(r==='approvals')apFill();else if(r==='activity')actFill();else if(r==='reports')repFill();else if(r==='sites')sitesFill();else listFill(r)}
+function canWrite(mk){return S.role==='approver'||(S.role==='contributor'&&S.uid)}
+const isDirect=mk=>S.role==='approver'?!CFG.fourEyes||M[mk].direct||mk==='sites':!!M[mk].direct;
+
+/* list */
+function listBuild(mk){
+ const m=M[mk],f=S.f[mk];
+ const sites=S.data.sites.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+ return `<header class="vh"><div><h1>${esc(t(m.title))}</h1><p>${esc(t(m.lede))}</p></div><div class="acts">${m.qr&&dl?`<button class="btn ghost" id="qrl">${esc(t('QR labels'))}</button>`:''}${S.role==='approver'?`<button class="btn ghost" id="imp">${esc(t('Import CSV'))}</button>`:''}${dl?`<button class="btn ghost" id="csv">${esc(t('Export CSV'))}</button>`:''}${canWrite(mk)?`<button class="btn" id="new">+ ${esc(t('New'))}</button>`:''}</div></header>
+ ${m.tabs?`<div class="tabs" role="tablist">${m.tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${f.tab===k}">${esc(t(l))}</button>`).join('')}</div>`:''}
+ <div class="tools"><input id="lq" type="search" placeholder="${esc(t('Search this list'))}" value="${esc(f.q)}" aria-label="${esc(t('Search this list'))}">
+ ${m.fields.some(x=>x.t==='site')?`<select id="lsite" aria-label="Site"><option value="">${esc(t('All sites'))}</option>${sites.map(s=>`<option value="${esc(s.id)}" ${f.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:'<span></span>'}
+ ${m.keys?`<select id="lst" aria-label="Status"><option value="">${esc(t('All statuses'))}</option>${m.keys.map(([k,l])=>`<option value="${k}" ${f.status===k?'selected':''}>${esc(t(l))}</option>`).join('')}</select>`:'<span></span>'}</div>
+ <p class="sum" id="sum"></p>
+ <div class="card"><table class="stack" id="tbl"><thead><tr>${m.cols.map(c=>`<th data-sort="${c}">${esc(colLabel(mk,c))}</th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="sample" id="smp" hidden></p>`;
+}
+function rowsFor(mk){
+ const m=M[mk],f=S.f[mk],q=f.q.trim().toLowerCase();
+ let rows=S.data[mk].filter(r=>(!m.tabs||f.tab==='all'||r[m.tabKey]===f.tab)&&(!f.site||r.site===f.site)&&(!f.status||statusOf(mk,r)?.k===f.status)&&(f.status||!r.superseded)&&inMySites(r));
+ if(q)rows=rows.filter(r=>[...m.fields.map(x=>x.k),'ref','for'].some(k=>plain(mk,r,k).toLowerCase().includes(q)));
+ const s=S.sort[mk]||{k:m.cols.includes('status')?'status':m.cols[0],d:1};
+ rows.sort((a,b)=>{const x=sortVal(mk,a,s.k),y=sortVal(mk,b,s.k);return(x>y?1:x<y?-1:0)*s.d});
+ return rows;
+}
+function listFill(mk){
+ const m=M[mk],tb=$('#tbl tbody');if(!tb)return;
+ const rows=rowsFor(mk);names(idsIn(rows));
+ const s=S.sort[mk];document.querySelectorAll('#tbl th').forEach(th=>{if(s&&th.dataset.sort===s.k)th.setAttribute('aria-sort',s.d>0?'ascending':'descending');else th.removeAttribute('aria-sort')});
+ const pend=new Set(pending().filter(p=>p.mod===mk).map(p=>p.target));
+ if(!S.loaded[mk]){tb.innerHTML=`<tr><td colspan="${m.cols.length}" class="empty">${esc(t('Loading…'))}</td></tr>`;return}
+ tb.innerHTML=rows.length?rows.map(r=>`<tr data-id="${esc(r.id)}">${m.cols.map((c,i)=>`<td class="${i===0?'strong':''}">${cellHTML(mk,r,c)}${i===0&&pend.has(r.id)?` <span class="pill clay">${esc(t('Pending'))}</span>`:''}</td>`).join('')}</tr>`).join('')
+  :`<tr><td colspan="${m.cols.length}"><div class="empty"><b>${esc(t(S.data[mk].length?'No matching records':'Nothing here yet'))}</b>${esc(S.data[mk].length?t('Try clearing the search or filters.'):canWrite(mk)?t('Add the first one with the New button.'):'')}</div></td></tr>`;
+ const all=S.data[mk].length,tones={};rows.forEach(r=>{const x=statusOf(mk,r);if(x)tones[x.tone]=(tones[x.tone]||0)+1});
+ const np=pending().filter(p=>p.mod===mk&&p.action==='create').length;
+ $('#sum').innerHTML=`<b>${rows.length}</b> ${esc(t('of'))} ${all} ${esc(t('records'))}${tones.bad?` · <span style="color:var(--bad)">${tones.bad} ${esc(t('need action'))}</span>`:''}${tones.warn?` · <span style="color:var(--warn)">${tones.warn} ${esc(t('coming up'))}</span>`:''}${np?` · ${np} ${esc(t('new awaiting approval'))}`:''}`;
+ const sm=S.data[mk].some(r=>r.sample);$('#smp').hidden=!sm;$('#smp').textContent=t('Includes sample records. An approver can clear them under Sites & settings.');
+}
+
+/* overview */
+function ovBuild(){return `<div class="hero"><div><h1 id="ovH">…</h1><p id="ovP"></p></div><div class="kpis" id="kpis"></div></div>
+<div class="card sect"><h2>${esc(t('Site by site'))}</h2><p>${esc(t('Each cell shows the worst thing open for that site in that register. Tap one to see the records.'))}</p><div class="scroll"><table class="mx" id="mx"></table></div></div>
+<div class="grid2"><div class="card sect"><h2>${esc(t('What falls due, next 12 months'))}</h2><p>${esc(t('Licence expiries, compliance reviews, inspections, training and actions, by month.'))}</p><div class="tl" id="tl"></div></div>
+<div class="card sect"><h2>${esc(t('Approvals'))} <span id="apN" style="color:var(--mute);font-size:18px"></span></h2><ul class="feed" id="apMini"></ul><h2 style="margin-top:18px">${esc(t('Activity'))}</h2><ul class="feed" id="acMini"></ul></div></div><p class="sample" id="ovS" hidden></p>`}
+function ovFill(){
+ const D0=S.data,vis=k=>D0[k].filter(inMySites),lic=vis('licences').filter(r=>!r.superseded),ls=lic.map(r=>statusOf('licences',r).k);
+ const exp=ls.filter(k=>k==='expired').length,due=ls.filter(k=>k==='due').length;
+ const fOpen=vis('fines').filter(r=>!['resolved','paid'].includes(statusOf('fines',r).k)),fSum=fOpen.reduce((a,r)=>a+Math.max(0,(usd(r,'amount')||0)-paidToward(r.id)),0);
+ const owed=vis('payments').reduce((a,r)=>a+Math.max(0,(usd(r,'due')||0)-(usd(r,'paid')||0)),0);
+ const insp=vis('equipment').filter(r=>['overdue','due','faulty'].includes(statusOf('equipment',r).k)).length;
+ const cBad=vis('compliance').filter(r=>['overdue','order','missing'].includes(statusOf('compliance',r).k)).length;
+ const inc=vis('incidents').filter(r=>r.investigation!=='closed').length;
+ const actOd=vis('actions').filter(r=>statusOf('actions',r).k==='overdue').length;
+ const parts=[];
+ if(exp)parts.push(L==='zh'?`${exp} 份许可证已过期`:`${exp} licence${exp>1?'s have':' has'} expired`);
+ if(due)parts.push(L==='zh'?`${due} 份将在 60 天内到期`:`${due} expire${due>1?'':'s'} within 60 days`);
+ if(actOd)parts.push(L==='zh'?`${actOd} 项整改逾期`:`${actOd} action${actOd>1?'s are':' is'} overdue`);
+ if(!parts.length&&cBad)parts.push(L==='zh'?`${cBad} 项合规事项需处理`:`${cBad} compliance item${cBad>1?'s need':' needs'} action`);
+ const H=$('#ovH');if(!H)return;
+ H.textContent=!S.loaded.licences?t('Loading…'):parts.length?(L==='zh'?parts.join('，'):parts.slice(0,2).join(' and ').replace(/^./,c=>c.toUpperCase())):t('Everything is current');
+ $('#ovP').textContent=`${lic.length} ${t('licences across')} ${D0.sites.filter(s=>s.active!=='no').length} ${t('operating sites')}. ${t('Today is')} ${fmtD(today())}.`;
+ const K=[['licences','expired','Expired licences',exp,exp?'bad':''],['licences','due','Expiring in 60 days',due,due?'warn':''],['fines','','Open fines',money(fSum),fOpen.length?'warn':''],['payments','','Fees still owed',money(owed),owed?'warn':''],['compliance','','Compliance gaps',cBad,cBad?'bad':''],['equipment','','Inspections due',insp,insp?'warn':''],['incidents','','Open incidents',inc,inc?'bad':''],['actions','overdue','Overdue actions',actOd,actOd?'bad':'']];
+ $('#kpis').innerHTML=K.map(([m,s,l,v,c])=>`<button class="kpi ${c}" data-go="${m}" data-st="${s}"><span>${esc(t(l))}</span><b>${esc(v)}</b></button>`).join('');
+ const MX=['licences','compliance','fines','equipment','actions','training'],rank={bad:0,warn:1,ok:2,mute:3};
+ const sites=D0.sites.filter(s=>s.active!=='no'&&(!S.mySites||!mySiteSet().size||mySiteSet().has(s.id))).sort((a,b)=>(a.code||'').localeCompare(b.code||'',undefined,{numeric:true}));
+ const cell=(mk,sid)=>{let rows=D0[mk].filter(r=>r.site===sid&&!r.superseded);
+  if(!rows.length)return`<span class="chip" style="cursor:default;color:var(--mute)"><i class="dot mute"></i>—</span>`;
+  const ss=rows.map(r=>statusOf(mk,r));const worst=ss.slice().sort((a,b)=>rank[a.tone]-rank[b.tone])[0];
+  const n=ss.filter(x=>x.tone===worst.tone).length;
+  const txt=worst.tone==='ok'?(L==='zh'?`${rows.length} 项正常`:`${rows.length} in order`):`${n} ${t(M[mk].keys.find(k=>k[0]===worst.k)?.[1]||worst.l).toLowerCase()}`;
+  return`<button class="chip" data-go="${mk}" data-site="${esc(sid)}"><i class="dot ${worst.tone}"></i>${esc(txt)}</button>`};
+ $('#mx').innerHTML=`<thead><tr><th>${esc(t('Site'))}</th>${MX.map(m=>`<th>${esc(t(M[m].title))}</th>`).join('')}</tr></thead><tbody>${sites.length?sites.map(s=>`<tr style="cursor:default"><td>${esc(s.name)}<small>${esc(s.code||'')}${s.region?' · '+esc(s.region):''}</small></td>${MX.map(m=>`<td>${cell(m,s.id)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="7" class="empty">${esc(L==='zh'?'尚未添加站点':'No sites yet')}</td></tr>`}</tbody>`;
+ const now=pd(today()),b=Array.from({length:13},()=>0);
+ const put=s=>{const d=pd(s);if(!d)return;if(d<now){b[0]++;return}const i=(d.getFullYear()-now.getFullYear())*12+d.getMonth()-now.getMonth();if(i>=0&&i<12)b[i+1]++};
+ lic.forEach(r=>put(r.expires));vis('compliance').filter(r=>r.applicable!=='no').forEach(r=>put(r.reviewDate));vis('equipment').filter(r=>r.condition!=='Retired').forEach(r=>put(r.nextInspection));vis('training').forEach(r=>put(r.expires));vis('actions').filter(r=>r.state!=='closed').forEach(r=>put(r.dueOn));
+ const mx=Math.max(1,...b);
+ $('#tl').innerHTML=b.map((n,i)=>{const lab=i===0?t('Overdue'):new Date(now.getFullYear(),now.getMonth()+i-1,1).toLocaleDateString(loc(),{month:'short'});return`<div class="${i===0?'od':i<=2?'soon':''}"><b>${n||''}</b><i style="height:${n/mx*100}%"></i><span>${esc(lab)}</span></div>`}).join('');
+ const P=pending().sort((a,b)=>b.at-a.at);names(idsIn([...P,...S.audit.slice(0,6)]));
+ $('#apN').textContent=P.length?`· ${P.length}`:'';
+ $('#apMini').innerHTML=P.length?P.slice(0,4).map(p=>`<li><div><button data-href="#approvals"><b>${esc(MOD_ONE(p.mod))}</b> · ${esc(p.label||'')}</button><small>${esc(t(p.action==='create'?'New':p.action==='delete'?'Delete':'Edit'))} · ${esc(uName(p.by))} · ${esc(ago(p.at))}</small></div></li>`).join(''):`<li><small>${esc(t('Nothing waiting'))}</small></li>`;
+ const A=actRows().slice(0,6);
+ $('#acMini').innerHTML=A.length?A.map(a=>`<li><div>${esc(uName(a.by))} ${esc(t(a.action))} <b>${esc(a.label||'')}</b><small>${esc(MOD_ONE(a.mod))} · ${esc(ago(a.at))}</small></div></li>`).join(''):`<li><small>${esc(L==='zh'?'暂无记录':'No activity yet')}</small></li>`;
+ const sm=REG.some(k=>S.data[k].some(r=>r.sample));$('#ovS').hidden=!sm;$('#ovS').textContent=t('Includes sample records. An approver can clear them under Sites & settings.');
+}
+
+/* attention */
+function attItems(){
+ const out=[];
+ for(const mk of REG){if(mk==='sites')continue;const m=M[mk];
+  for(const r of S.data[mk]){if(!inMySites(r)||r.superseded)continue;const s=statusOf(mk,r);if(!s||s.tone==='ok'||s.tone==='mute')continue;
+   let due=m.dueKey?r[m.dueKey]:null;if(s.k==='docexp')due=liveDocs(r).filter(d=>d.expires).map(d=>d.expires).sort()[0];
+   if(mk==='incidents')due=null;
+   const owner=r.owner||r.holder||r.person||r.inspector||r.reportedBy||'';
+   const site=r.site||S.data.licences.find(l=>l.id===r.licence)?.site||S.data.fines.find(f=>f.id===r.fine)?.site||'';
+   out.push({mk,id:r.id,label:m.label(r),site,owner,due,s,d:daysTo(due)})}}
+ return out;
+}
+function attBuild(){const sites=S.data.sites.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+ return`<header class="vh"><div><h1>${esc(t('Attention'))}</h1><p>${esc(t('Everything that is overdue or coming up, in one list. Copy the digest to send it on.'))}</p></div><div class="acts"><button class="btn ghost" id="dig">${esc(t('Copy digest'))}</button></div></header>
+ <div class="tools"><input id="aq2" type="search" placeholder="${esc(t('Search this list'))}" aria-label="Search"><select id="asite" aria-label="Site"><option value="">${esc(t('All sites'))}</option>${sites.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><select id="amod" aria-label="Register"><option value="">${esc(L==='zh'?'所有登记册':'All registers')}</option>${REG.filter(k=>k!=='sites'&&k!=='works').map(k=>`<option value="${k}">${esc(t(M[k].title))}</option>`).join('')}</select></div><div class="att" id="attL"></div>`}
+function attGroups(){const q=($('#aq2')?.value||'').toLowerCase(),site=$('#asite')?.value,mod=$('#amod')?.value;
+ const it=attItems().filter(x=>(!site||x.site===site)&&(!mod||x.mk===mod)&&(!q||x.label.toLowerCase().includes(q)||pName(x.owner).toLowerCase().includes(q)));
+ const G=[['Overdue now',x=>x.d!=null&&x.d<0],['Next 7 days',x=>x.d!=null&&x.d>=0&&x.d<=7],['Next 30 days',x=>x.d!=null&&x.d>7&&x.d<=30],['Next 90 days',x=>x.d!=null&&x.d>30&&x.d<=90],['Needs action, no date',x=>x.d==null||x.d>90]];
+ return G.map(([l,f])=>[l,it.filter(f).sort((a,b)=>(a.d??999)-(b.d??999))]).filter(g=>g[1].length)}
+function attFill(){const box=$('#attL');if(!box)return;const G=attGroups();names(G.flatMap(g=>g[1].map(x=>pid(x.owner))));
+ box.innerHTML=G.length?G.map(([l,rows])=>`<h2>${esc(t(l))} <small>${rows.length}</small></h2><div class="card"><table class="stack"><thead><tr><th>${esc(t('Record'))}</th><th>${esc(t('Register'))}</th><th>${esc(t('Site'))}</th><th>${esc(t('Owner'))}</th><th>${esc(t('Due'))}</th><th>${esc(t('Status'))}</th></tr></thead><tbody>${rows.map(x=>`<tr data-id="${esc(x.id)}" data-mod="${x.mk}"><td>${esc(x.label)}</td><td>${esc(t(M[x.mk].title))}</td><td>${esc(siteName(x.site))}</td><td>${esc(pName(x.owner))}</td><td>${esc(fmtD(x.due))}</td><td><span class="pill ${x.s.tone}">${esc(x.s.l)}</span></td></tr>`).join('')}</tbody></table></div>`).join(''):`<div class="card empty"><b>${esc(t('Nothing needs attention'))}</b></div>`}
+function digestText(){const G=attGroups();const lines=[`Chenxi Compliance — ${t('Attention')} — ${fmtD(today())}`,''];
+ for(const[l,rows]of G){lines.push(t(l).toUpperCase()+` (${rows.length})`);rows.forEach(x=>lines.push(`• ${t(M[x.mk].title)}: ${x.label} — ${siteName(x.site)}${pid(x.owner)||x.owner?' — '+pName(x.owner):''}${x.due?' — '+fmtD(x.due):''} — ${x.s.l}`));lines.push('')}
+ if(!G.length)lines.push(t('Nothing needs attention'));return lines.join('\n')}
+
+/* approvals */
+function apFill(){
+ const box=$('#apList');if(!box)return;
+ const mine=S.uid?(S.reqs[S.uid]||[]).slice().sort((a,b)=>b.at-a.at):[];
+ const P=pending().sort((a,b)=>a.at-b.at);names(idsIn([...P,...mine]));
+ const card=(p,act)=>{const m=M[p.mod];if(!m)return'';const keys=m.fields.filter(f=>f.t!=='hidden'&&(f.t!=='files'||liveDocs(p.data||{}).length)).map(f=>f.k);
+  const cur=p.action!=='create'?S.data[p.mod].find(r=>r.id===p.target):null;
+  let body='';
+  if(p.action==='update'){const ch=keys.filter(k=>JSON.stringify(p.data[k]??'')!==JSON.stringify((cur||p.before||{})[k]??''));
+   body=ch.length?`<table class="diff">${ch.map(k=>`<tr><td style="color:var(--mute)">${esc(t(fieldOf(p.mod,k).l))}</td><td class="was">${esc(plain(p.mod,cur||p.before||{},k))}</td><td class="now">${esc(plain(p.mod,p.data,k))}</td></tr>`).join('')}</table>`:`<p class="sum">${L==='zh'?'没有字段变化':'No fields changed'}</p>`}
+  else if(p.action==='create'){body=`<dl class="kv" style="margin-top:12px">${keys.filter(k=>p.data[k]!==''&&p.data[k]!=null&&!(fieldOf(p.mod,k).show&&!fieldOf(p.mod,k).show(p.data))).slice(0,9).map(k=>`<dt>${esc(t(fieldOf(p.mod,k).l))}</dt><dd>${esc(plain(p.mod,p.data,k))}</dd>`).join('')}</dl>`}
+  else body=`<p class="sum" style="margin-top:10px">${L==='zh'?'申请删除此记录。':'Asks to remove this record from the register.'}${p.reason?' “'+esc(p.reason)+'”':''}</p>`;
+  const tone={pending:'clay',approved:'ok',rejected:'bad'}[p.status],own=p.by===S.uid;
+  return`<article class="card req"><header><div><h3>${esc(MOD_ONE(p.mod))} · ${esc(p.label||'')}</h3><small>${esc(t(p.action==='create'?'New':p.action==='delete'?'Delete':'Edit'))} · ${esc(uName(p.by))} · ${esc(ago(p.at))}</small></div><span class="pill ${tone}">${esc(t(p.status[0].toUpperCase()+p.status.slice(1)))}</span></header>${body}${p.note?`<p class="sum">${esc(L==='zh'?'审批意见：':'Approver note: ')}${esc(p.note)}</p>`:''}${p.decidedBy?`<p class="sum">${esc(uName(p.decidedBy))} · ${esc(fmtT(p.decidedAt))}</p>`:''}
+  ${act?`<div class="acts" style="justify-content:flex-end">${S.role==='approver'&&p.status==='pending'&&!own?`<button class="btn ghost" data-rej="${esc(p.by)}|${esc(p.id)}">${esc(t('Reject'))}</button><button class="btn ok" data-apr="${esc(p.by)}|${esc(p.id)}">${esc(t('Approve'))}</button>`:''}${own&&p.status==='pending'?`<button class="btn ghost" data-wd="${esc(p.id)}">${esc(t('Withdraw'))}</button>${S.role==='approver'?`<small style="align-self:center">${esc(t('Another approver must decide this'))}</small>`:''}`:''}</div>`:''}</article>`};
+ let h='';
+ if(S.role==='approver'){const others=P.filter(p=>p.by!==S.uid);h+=`<h2 class="h3">${esc(t('Waiting for a decision'))} (${others.length})</h2>`+(others.length?others.map(p=>card(p,1)).join(''):`<div class="card empty"><b>${esc(t('Nothing waiting'))}</b></div>`);
+  if(mine.length)h+=`<h2 class="h3">${esc(t('Your requests'))}</h2>`+mine.map(p=>card(p,1)).join('')}
+ else{h+=`<h2 class="h3">${esc(t('Your requests'))}</h2>`+(mine.length?mine.map(p=>card(p,1)).join(''):`<div class="card empty"><b>${esc(L==='zh'?'暂无申请':'No requests yet')}</b>${esc(S.role==='viewer'?(L==='zh'?'您目前只有查看权限。':'You have view-only access, so you can browse but not submit.'):(L==='zh'?'您新建或修改的记录会先出现在这里。':'Records you add or change land here until an approver decides.'))}</div>`);
+  const others=P.filter(p=>p.by!==S.uid);if(others.length)h+=`<h2 class="h3">${esc(L==='zh'?'全部待审批':'All pending')} (${others.length})</h2>`+others.map(p=>card(p,0)).join('')}
+ const decided=allReqs().filter(r=>r.status!=='pending').sort((a,b)=>b.decidedAt-a.decidedAt).slice(0,10);
+ if(S.role==='approver'&&decided.length)h+=`<h2 class="h3">${esc(L==='zh'?'最近的决定':'Recently decided')}</h2>`+decided.map(p=>card(p,0)).join('');
+ box.innerHTML=h;
+}
+
+/* activity */
+function actRows(){
+ const a=[...S.audit,...S.auditOld].map(x=>({...x,kind:'audit'}));
+ const r=allReqs().map(x=>({at:x.at,by:x.by,action:'submitted',mod:x.mod,label:x.label,target:x.target,changes:x.action,kind:'req'}));
+ return[...a,...r].sort((x,y)=>(y.at||0)-(x.at||0));
+}
+function actBuild(){return`<header class="vh"><div><h1>${esc(t('Activity'))}</h1><p>${esc(t('Who did what, and when. Every approver action and every contributor request is recorded, and each entry is chained to the one before it.'))}</p></div><div class="acts"><button class="btn ghost" id="vfy">${esc(t('Verify chain'))}</button>${dl?`<button class="btn ghost" id="csv">${esc(t('Export CSV'))}</button>`:''}</div></header>
+<div class="tools"><input id="aq" type="search" placeholder="${esc(L==='zh'?'按记录或人员搜索':'Search by record or person')}" aria-label="Search activity"><select id="am" aria-label="Register"><option value="">${esc(L==='zh'?'所有登记册':'All registers')}</option>${REG.map(k=>`<option value="${k}">${esc(t(M[k].title))}</option>`).join('')}</select><select id="aa" aria-label="Action"><option value="">${esc(L==='zh'?'所有操作':'All actions')}</option>${['created','updated','deleted','approved','rejected','restored','submitted','imported','renewed'].map(k=>`<option value="${k}">${esc(t(k))}</option>`).join('')}</select></div>
+<p class="sum" id="asum"></p><div class="card"><table class="stack" id="atbl"><thead><tr><th>${L==='zh'?'时间':'When'}</th><th>${L==='zh'?'人员':'Who'}</th><th>${L==='zh'?'操作':'Action'}</th><th>${L==='zh'?'登记册':'Register'}</th><th>${L==='zh'?'记录':'Record'}</th><th>${L==='zh'?'变更':'Changes'}</th></tr></thead><tbody></tbody></table></div><p style="margin-top:12px"><button class="btn ghost sm" id="older">${esc(t('Load older entries'))}</button></p>`}
+function actFiltered(){const q=($('#aq')?.value||'').toLowerCase(),m=$('#am')?.value,a=$('#aa')?.value;
+ return actRows().filter(x=>(!m||x.mod===m)&&(!a||x.action===a)&&(!q||(x.label||'').toLowerCase().includes(q)||uName(x.by).toLowerCase().includes(q)))}
+function actFill(){const tb=$('#atbl tbody');if(!tb)return;const rows=actFiltered();names(idsIn(rows));
+ $('#asum').innerHTML=`<b>${rows.length}</b> ${esc(t('entries'))}`;
+ tb.innerHTML=rows.length?rows.slice(0,600).map(x=>`<tr style="cursor:default"><td>${esc(fmtT(x.at))}</td><td>${esc(uName(x.by))}</td><td><span class="pill ${{deleted:'bad',rejected:'bad',approved:'ok',created:'ok',restored:'ok',imported:'ok',renewed:'ok',submitted:'clay'}[x.action]||'mute'}">${esc(t(x.action))}</span></td><td>${esc(t(M[x.mod]?.title||x.mod))}</td><td class="strong">${esc(x.label||'')}</td><td>${esc(Array.isArray(x.changes)?x.changes.map(k=>t(fieldOf(x.mod,k)?.l||k)).join(', '):x.changes?t(x.changes==='create'?'New':x.changes==='delete'?'Delete':x.changes==='update'?'Edit':x.changes):'')}</td></tr>`).join(''):`<tr><td colspan="6"><div class="empty"><b>${esc(L==='zh'?'暂无活动':'No activity yet')}</b></div></td></tr>`}
+
+/* reports */
+function repBuild(){const sites=S.data.sites.filter(s=>s.active!=='no').sort((a,b)=>(a.code||'').localeCompare(b.code||'',undefined,{numeric:true}));const d=new Date();
+ return`<header class="vh"><div><h1>${esc(t('Reports'))}</h1><p>${esc(t('A printable summary for a site and a month: licences, payments, fines, compliance, equipment, incidents, actions and training.'))}</p></div><div class="acts">${dl?`<button class="btn" id="repDl">${esc(t('Download report'))}</button>`:''}</div></header>
+ <div class="tools" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><select id="rsite" aria-label="Site"><option value="">${esc(t('All sites combined'))}</option>${sites.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><input id="rmon" type="month" value="${d.getFullYear()}-${pad(d.getMonth()+1)}" aria-label="Month"></div>
+ <div class="card rep" id="repBody"></div>`}
+function reportData(site,mon){const inM=s=>typeof s==='string'&&s.startsWith(mon),sv=(k,fn)=>S.data[k].filter(r=>(!site||(r.site?r.site===site:fn?fn(r)===site:true))&&!r.superseded);
+ const lic=sv('licences'),pay=sv('payments',r=>S.data.licences.find(l=>l.id===r.licence)?.site||S.data.fines.find(f=>f.id===r.fine)?.site).filter(r=>inM(r.paidOn));
+ return{lic,pay,fin:sv('fines').filter(r=>inM(r.issuedOn)||!['resolved','paid'].includes(statusOf('fines',r).k)),com:sv('compliance').filter(r=>r.applicable!=='no'),eq:sv('equipment').filter(r=>['overdue','due','faulty','maint'].includes(statusOf('equipment',r).k)),inc:sv('incidents').filter(r=>inM(r.occurredOn)),act:sv('actions').filter(r=>r.state!=='closed'||inM(r.closedOn)),tr:sv('training').filter(r=>r.expires&&daysTo(r.expires)<=90),ins:sv('inspections').filter(r=>inM(r.date))}}
+function reportHTML(site,mon,standalone){const R=reportData(site,mon),sn=site?siteName(site):t('All sites combined');const mt=pd(mon+'-01').toLocaleDateString(loc(),{month:'long',year:'numeric'});
+ const tbl=(mk,rows,cols)=>rows.length?`<table><thead><tr>${cols.map(c=>`<th>${esc(colLabel(mk,c))}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(plain(mk,r,c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="sum">${esc(L==='zh'?'无':'None')}</p>`;
+ const ls=R.lic.map(r=>statusOf('licences',r).k),fOpen=R.fin.filter(r=>!['resolved','paid'].includes(statusOf('fines',r).k));
+ const body=`<h1 style="font-size:30px">${esc(t('Monthly compliance report'))}</h1><p class="sum">${esc(sn)} · ${esc(mt)} · ${esc(t('Generated'))} ${esc(fmtD(today()))}</p>
+ <div class="stats"><div><b>${R.lic.length}</b><span>${esc(t('Licences'))}</span></div><div><b style="color:var(--bad)">${ls.filter(k=>k==='expired').length}</b><span>${esc(t('Expired'))}</span></div><div><b style="color:var(--warn)">${ls.filter(k=>k==='due').length}</b><span>${esc(t('Expiring soon'))}</span></div><div><b>${esc(money(R.pay.reduce((a,p)=>a+(usd(p,'paid')||0),0)))}</b><span>${esc(t('Paid'))}</span></div><div><b style="color:var(--warn)">${esc(money(fOpen.reduce((a,r)=>a+Math.max(0,(usd(r,'amount')||0)-paidToward(r.id)),0)))}</b><span>${esc(t('Open fines'))}</span></div><div><b>${R.inc.length}</b><span>${esc(t('Incidents'))}</span></div><div><b style="color:var(--bad)">${R.act.filter(r=>statusOf('actions',r).k==='overdue').length}</b><span>${esc(t('Overdue actions'))}</span></div></div>
+ <h2>${esc(t('Licences'))}</h2>${tbl('licences',R.lic,['number','permitType','authority','expires','status'])}
+ <h2>${esc(t('Payments'))}</h2>${tbl('payments',R.pay,['ref','for','paidOn','paid','status'])}
+ <h2>${esc(t('Fines'))}</h2>${tbl('fines',R.fin,['ref','description','amount','dueOn','status'])}
+ <h2>${esc(t('Compliance'))}</h2>${tbl('compliance',R.com,['category','requirement','reviewDate','owner','status'])}
+ <h2>${esc(t('SHE equipment'))}</h2>${tbl('equipment',R.eq,['name','site','nextInspection','status'])}
+ <h2>${esc(t('Inspections'))}</h2>${tbl('inspections',R.ins,['date','area','inspector','score','status'])}
+ <h2>${esc(t('Incidents'))}</h2>${tbl('incidents',R.inc,['ref','occurredOn','type','severity','status'])}
+ <h2>${esc(t('Actions'))}</h2>${tbl('actions',R.act,['title','owner','dueOn','status'])}
+ <h2>${esc(t('Training'))} (90 d)</h2>${tbl('training',R.tr,['person','course','expires','status'])}`;
+ if(!standalone)return body;
+ return`<!DOCTYPE html><html lang="${L==='zh'?'zh-CN':'en'}"><head><meta charset="utf-8"><title>${esc(t('Monthly compliance report'))} — ${esc(sn)} — ${esc(mon)}</title><style>body{font:14px/1.5 Inter,system-ui,sans-serif;color:#141413;max-width:960px;margin:32px auto;padding:0 20px}h1,h2{font-family:Georgia,serif;font-weight:500}h2{font-size:20px;margin:26px 0 8px}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#66655e;font-weight:500;border-bottom:1px solid #e4e1d5;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top}.sum{color:#66655e}.stats{display:flex;gap:18px;flex-wrap:wrap}.stats b{display:block;font-size:26px;font-family:Georgia,serif;font-weight:500}.stats span{font-size:12px;color:#66655e}@media print{body{margin:0}}</style></head><body>${body}<p class="sum" style="margin-top:30px">Chenxi Compliance</p></body></html>`}
+function repFill(){const b=$('#repBody');if(!b)return;const site=$('#rsite').value,mon=$('#rmon').value||today().slice(0,7);names(idsIn(REG.flatMap(k=>S.data[k])));b.innerHTML=reportHTML(site,mon,false)}
+
+/* sites & settings */
+function sitesBuild(){const ap=S.role==='approver';
+ return`<header class="vh"><div><h1>${esc(t('Sites & settings'))}</h1><p>${esc(t('One list of sites that every register links to, and the settings approvers control.'))}</p></div><div class="acts">${ap?`<button class="btn" id="newSite">+ ${esc(t('Add site'))}</button>`:''}</div></header>
+<div class="card"><table class="stack" id="stbl"><thead><tr><th>${esc(t('Code'))}</th><th>${esc(t('Name'))}</th><th>${esc(t('Region'))}</th><th>${esc(L==='zh'?'关联记录':'Linked records')}</th><th>${esc(t('Status'))}</th></tr></thead><tbody></tbody></table></div>
+<div class="setg"><div class="card sect"><h2>${esc(t('My sites'))}</h2><p>${esc(t('Which sites you work with. Turns on the "My sites" filter at the top.'))}</p><div class="chk" id="mySites"></div><h2 style="margin-top:20px">${esc(t('Your department'))}</h2><div class="fld"><select id="myDept" ${S.uid&&S.role!=='viewer'?'':'disabled'} aria-label="Department"><option value="">—</option>${DEPTS.map(d=>`<option>${esc(d)}</option>`).join('')}</select></div></div>
+<div class="card sect"><h2>${esc(t('Who can do what'))}</h2><p>${esc(L==='zh'?'由平台服务器强制执行，而非页面代码。':'Enforced by the platform\'s server, not by page code, so it cannot be bypassed from the browser.')}</p>
+<dl class="kv"><dt>${esc(t('Approver'))}</dt><dd>${esc(L==='zh'?'分享菜单中的“编辑者”。直接编辑所有登记册，批准或驳回申请，管理站点与设置。':'Editors in the Share menu. Change any register directly, approve or reject requests, manage sites and settings.')}</dd><dt>${esc(t('Contributor'))}</dt><dd>${esc(L==='zh'?'分享菜单中的“贡献者”。可提交新记录与修改（需审批）、上传文件、直接报告事故与发布工作文件。':'Contributors in the Share menu. Submit records and changes for approval, attach files, report incidents and post work documents directly.')}</dd><dt>${esc(t('Viewer'))}</dt><dd>${esc(L==='zh'?'只读。':'Read-only.')}</dd></dl>
+<p class="sum">${esc(L==='zh'?'“我的站点”只是显示筛选，不是权限边界。':'"My sites" is a view filter, not a permission boundary: every signed-in person can read every site.')}</p></div>
+${ap?`<div class="card sect"><h2>${esc(t('Four-eyes approval'))}</h2><p>${esc(t('When on, approvers\' own additions and changes also wait for a different approver.'))}</p><label class="sw"><input type="checkbox" id="fe" ${CFG.fourEyes?'checked':''}>${esc(CFG.fourEyes?(L==='zh'?'已开启':'On'):(L==='zh'?'已关闭':'Off'))}</label>
+<h2 style="margin-top:20px">${esc(t('Exchange rate'))}</h2><p>${esc(t('ZiG per USD, used when a payment or fine is recorded in ZiG.'))}</p><div class="fld"><input id="rate" type="number" step="any" inputmode="decimal" value="${esc(CFG.rate??'')}" aria-label="Rate"></div>
+<h2 style="margin-top:20px">${esc(t('App link for QR tags'))}</h2><div class="fld"><input id="appUrl" type="url" value="${esc(CFG.appUrl)}" aria-label="App link"></div>
+<h2 style="margin-top:20px">${esc(t('Sample data'))}</h2><p id="smpN"></p><button class="btn ghost" id="clrSmp">${esc(t('Remove sample records'))}</button></div>`:''}</div>`}
+function sitesFill(){const tb=$('#stbl tbody');if(!tb)return;
+ const refs=id=>REG.filter(k=>k!=='sites'&&k!=='payments').reduce((a,k)=>a+S.data[k].filter(r=>r.site===id).length,0);
+ const rows=S.data.sites.slice().sort((a,b)=>(a.code||'').localeCompare(b.code||'',undefined,{numeric:true}));
+ tb.innerHTML=rows.length?rows.map(s=>`<tr data-id="${esc(s.id)}" data-mod="sites"><td class="strong">${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.region||'—')}</td><td>${refs(s.id)}</td><td>${cellHTML('sites',s,'status')}</td></tr>`).join(''):`<tr><td colspan="5"><div class="empty"><b>${esc(L==='zh'?'尚无站点':'No sites yet')}</b></div></td></tr>`;
+ const sel=$('#myDept');if(sel&&document.activeElement!==sel)sel.value=S.people[S.uid]?.dept||'';
+ const ms=$('#mySites');if(ms&&!ms.dataset.built){ms.dataset.built=1;const mine=mySiteSet();ms.innerHTML=rows.filter(s=>s.active!=='no').map(s=>`<label><input type="checkbox" value="${esc(s.id)}" ${mine.has(s.id)?'checked':''} ${S.uid&&S.role!=='viewer'?'':'disabled'}>${esc(s.name)}</label>`).join('')||`<small>${esc(L==='zh'?'尚无站点':'No sites yet')}</small>`;
+  ms.querySelectorAll('input').forEach(i=>i.onchange=()=>savePerson({sites:[...ms.querySelectorAll('input:checked')].map(x=>x.value)}))}
+ const n=REG.reduce((a,k)=>a+S.data[k].filter(r=>r.sample).length,0);const sn=$('#smpN');if(sn){sn.textContent=n?(L==='zh'?`共 ${n} 条示例记录。`:`${n} sample records are loaded. Removing them leaves your sites and your own records untouched.`):(L==='zh'?'没有示例记录。':'No sample records left.');$('#clrSmp').disabled=!n}}
+
+/* ---------- view events ---------- */
+function bindView(){
+ const r=S.route;
+ $('#new')&&($('#new').onclick=()=>openForm(r,null));
+ $('#newSite')&&($('#newSite').onclick=()=>openForm('sites',null));
+ $('#csv')&&($('#csv').onclick=()=>exportCSV(r));
+ $('#imp')&&($('#imp').onclick=()=>openImport(r));
+ $('#qrl')&&($('#qrl').onclick=()=>qrLabels(r));
+ $('#dig')&&($('#dig').onclick=()=>copyText(digestText()));
+ $('#vfy')&&($('#vfy').onclick=verifyChain);
+ $('#older')&&($('#older').onclick=loadOlder);
+ $('#repDl')&&($('#repDl').onclick=async()=>{const site=$('#rsite').value,mon=$('#rmon').value||today().slice(0,7);try{await dl.save({filename:`chenxi-report-${site?(S.data.sites.find(s=>s.id===site)?.code||'site'):'all'}-${mon}.html`,data:reportHTML(site,mon,true)})}catch(e){if(e?.code!=='declined')toast(e?.message||'Could not save the file')}});
+ if(M[r]&&r!=='sites'){const f=S.f[r];
+  $('#lq').oninput=e=>{f.q=e.target.value;listFill(r)};
+  $('#lsite')&&($('#lsite').onchange=e=>{f.site=e.target.value;listFill(r)});
+  $('#lst')&&($('#lst').onchange=e=>{f.status=e.target.value;listFill(r)});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{f.tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));listFill(r)});
+  document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const s=S.sort[r];S.sort[r]={k:th.dataset.sort,d:s&&s.k===th.dataset.sort?-s.d:1};listFill(r)});
+ }
+ if(r==='activity')['#aq','#am','#aa'].forEach(s=>$(s).addEventListener('input',actFill));
+ if(r==='attention')['#aq2','#asite','#amod'].forEach(s=>$(s).addEventListener('input',attFill));
+ if(r==='reports')['#rsite','#rmon'].forEach(s=>$(s).addEventListener('input',repFill));
+ if(r==='sites'){const sel=$('#myDept');sel&&(sel.onchange=()=>savePerson({dept:sel.value}));
+  $('#clrSmp')&&($('#clrSmp').onclick=clearSamples);
+  $('#fe')&&($('#fe').onchange=()=>saveCfg({fourEyes:$('#fe').checked}));
+  $('#rate')&&($('#rate').onchange=()=>saveCfg({rate:num($('#rate').value)}));
+  $('#appUrl')&&($('#appUrl').onchange=()=>{const u=$('#appUrl').value.trim();if(/^https:\/\//.test(u))saveCfg({appUrl:u})})}
+}
+async function savePerson(patch){if(!S.uid)return;try{await db.doc('people/'+S.uid).set(clean({...(S.people[S.uid]||{}),joined:S.people[S.uid]?.joined||Date.now(),...patch}));toast(t('Saved'))}catch(e){toast(errMsg(e))}}
+async function saveCfg(patch){try{await db.doc('settings/config').set(clean({...CFG,...patch}));toast(t('Saved'))}catch(e){toast(errMsg(e))}}
+$('#view').addEventListener('click',e=>{
+ if(e.target.closest('[data-stop]'))return;
+ const go=e.target.closest('[data-go]');if(go){const m=go.dataset.go;Object.assign(S.f[m],{q:'',site:go.dataset.site||'',status:go.dataset.st||'',tab:'all'});location.hash=m;if(S.route===m)build();return}
+ const hr=e.target.closest('[data-href]');if(hr){location.hash=hr.dataset.href;return}
+ const ap=e.target.closest('[data-apr]');if(ap){decide(ap.dataset.apr,'approved',ap);return}
+ const rj=e.target.closest('[data-rej]');if(rj){decide(rj.dataset.rej,'rejected',rj);return}
+ const wd=e.target.closest('[data-wd]');if(wd){withdraw(wd.dataset.wd);return}
+ const tr=e.target.closest('tbody tr[data-id]');if(tr)openDetail(tr.dataset.mod||S.route,tr.dataset.id);
+});
+
+/* ---------- global search ---------- */
+$('#gq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),box=$('#gres');if(q.length<2){box.hidden=true;return}
+ const hits=[];for(const k of REG)for(const r of S.data[k]){const hay=[M[k].label(r),r.ref,r.serial,r.number,r.receipt,r.title,k==='sites'?'':siteName(r.site)].join(' ').toLowerCase();if(hay.includes(q))hits.push([k,r]);if(hits.length>=8)break}
+ box.innerHTML=hits.length?hits.map(([k,r])=>`<button data-gk="${k}" data-gi="${esc(r.id)}"><span>${esc(M[k].label(r))}</span><small>${esc(MOD_ONE(k))}</small></button>`).join(''):`<button disabled><small>${L==='zh'?'无结果':'No matches'}</small></button>`;box.hidden=false});
+$('#gres').addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b)return;$('#gres').hidden=true;$('#gq').value='';openDetail(b.dataset.gk,b.dataset.gi)});
+document.addEventListener('click',e=>{if(!e.target.closest('.gs'))$('#gres').hidden=true});
+
+/* ---------- layer: drawer, modal, toast ---------- */
+function closeLayer(){$('#layer').innerHTML='';D=null;document.removeEventListener('keydown',escKey)}
+function escKey(e){if(e.key==='Escape')closeLayer()}
+function drawer(head,body,foot){$('#layer').innerHTML=`<div class="scrim" data-x></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dhT"><div class="dh"><div>${head}</div><button class="btn ghost ic" data-x aria-label="${esc(t('Close'))}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8"/></svg></button></div><div class="db">${body}</div>${foot?`<div class="df">${foot}</div>`:''}</aside>`;
+ document.querySelectorAll('#layer [data-x]').forEach(x=>x.onclick=closeLayer);document.addEventListener('keydown',escKey);setTimeout(()=>$('#layer .drawer button, #layer .drawer input, #layer .drawer select')?.focus(),30)}
+function modal({title,text,ok='OK',danger,ask,html}){return new Promise(res=>{const el=document.createElement('div');el.className='modal';el.innerHTML=`<div role="dialog" aria-modal="true"><h3>${esc(title)}</h3>${text?`<p>${esc(text)}</p>`:''}${html||''}${ask?`<textarea id="mIn" placeholder="${esc(ask)}"></textarea>`:''}<div class="acts"><button class="btn ghost" id="mNo">${esc(t('Cancel'))}</button><button class="btn ${danger?'danger':''}" id="mOk">${esc(ok)}</button></div></div>`;document.body.append(el);
+ const done=v=>{el.remove();res(v)};el.querySelector('#mNo').onclick=()=>done(false);el.querySelector('#mOk').onclick=()=>done(ask?(el.querySelector('#mIn').value.trim()||true):true);el.onclick=e=>{if(e.target===el)done(false)};(el.querySelector('#mIn')||el.querySelector('#mOk')).focus()})}
+function toast(msg,action){const el=document.createElement('div');el.className='toast';el.innerHTML=`<span>${esc(msg)}</span>${action?`<button>${esc(action[0])}</button>`:''}`;$('#toasts').append(el);if(action)el.querySelector('button').onclick=()=>{el.remove();action[1]()};setTimeout(()=>el.remove(),action?8000:3500)}
+const errMsg=e=>e?.code==='invalid_argument'?t('You don\'t have permission to do that.'):e?.code==='quota_exceeded'?t('The database is full. Delete old records to make room.'):(e?.message||String(e));
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast(t('Copied'))}catch(e){await modal({title:t('Copy'),ok:t('Close'),html:`<textarea readonly style="width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel);font-size:13px;margin-bottom:12px">${esc(txt)}</textarea>`})}}
+const qrSvg=txt=>{try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return''}};
+const deepLink=(mk,id)=>(CFG.appUrl||DEFAULT_URL).replace(/\/$/,'')+'#'+mk+'-'+id;
+
+/* ---------- detail ---------- */
+function docsHTML(mk,r,editable){const all=docsOf(r);if(!all.length)return'—';
+ return`<div class="files"><ul>${all.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map((d,i)=>`<li class="${d.superseded?'sup':''}"><span><a href="/_blob/${esc(d.id)}" target="_blank" rel="noopener">${esc(d.name)}</a> <small>v${d.v||1}${d.superseded?' · '+esc(t('Superseded')):''}${d.expires?' · '+esc(t('Expires on'))+' '+esc(fmtD(d.expires))+(daysTo(d.expires)<0?' · '+esc(t('expired')):''):''}${d.at?' · '+esc(fmtD(iso(new Date(d.at)))):''}</small></span>${editable&&!d.superseded&&assets?`<label class="btn ghost sm" style="position:relative;overflow:hidden">${esc(t('New version'))}<input type="file" data-nv="${esc(d.id)}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>`:''}</li>`).join('')}</ul></div>`}
+function openDetail(mk,id){
+ const m=M[mk],r=S.data[mk]?.find(x=>x.id===id);if(!r)return toast(t('That record no longer exists'));
+ names(idsIn([r]));const s=statusOf(mk,r);
+ const vis=m.fields.filter(f=>f.t!=='hidden'&&!(f.show&&!f.show(r)));
+ const hist=[...S.audit.filter(a=>a.target===id),...allReqs().filter(q=>q.target===id||q.result===id).map(q=>({at:q.at,by:q.by,action:'submitted',changes:q.action,status:q.status}))].sort((a,b)=>b.at-a.at);
+ const pend=pending().find(p=>p.mod===mk&&p.target===id);
+ const editable=S.role==='approver'&&!CFG.fourEyes;
+ const linkedActs=S.data.actions.filter(a=>a.srcMod===mk&&a.srcId===id);
+ const linkedPay=mk==='fines'?S.data.payments.filter(p=>p.kind==='fine'&&p.fine===id):mk==='licences'?S.data.payments.filter(p=>p.kind!=='fine'&&p.licence===id):[];
+ const chainPrev=mk==='licences'&&r.renews?S.data.licences.find(x=>x.id===r.renews):null,chainNext=mk==='licences'?S.data.licences.find(x=>x.renews===id):null;
+ const kv=vis.map(f=>`<dt>${esc(t(f.l))}</dt><dd>${f.t==='files'?docsHTML(mk,r,editable):f.t==='area'?esc(plain(mk,r,f.k)).replace(/\n/g,'<br>'):f.t==='checklist'?checklistView(r):esc(plain(mk,r,f.k))}</dd>`).join('');
+ const body=`${pend?`<p class="note">${esc(L==='zh'?'此记录有一项待审批的申请。':'A change to this record is waiting for approval.')}</p>`:''}<dl class="kv">${r.ref?`<dt>Ref</dt><dd>${esc(r.ref)}</dd>`:''}${kv}</dl>
+ ${mk==='fines'&&usd(r,'amount')?`<dl class="kv"><dt>${esc(t('Paid'))}</dt><dd>${esc(money(paidToward(id)))} / ${esc(money(usd(r,'amount')))}</dd></dl>`:''}
+ ${chainPrev||chainNext?`<h3 class="h3">${esc(t('Renewal chain'))}</h3><ul class="hist">${chainPrev?`<li><button class="chip" data-open="licences|${esc(chainPrev.id)}">${esc(t('Renews'))} ${esc(chainPrev.number)} (${esc(fmtD(chainPrev.issued))} → ${esc(fmtD(chainPrev.expires))})</button></li>`:''}${chainNext?`<li><button class="chip" data-open="licences|${esc(chainNext.id)}">${esc(t('Renewed by'))} ${esc(chainNext.number)} (${esc(fmtD(chainNext.issued))} → ${esc(fmtD(chainNext.expires))})</button></li>`:''}</ul>`:''}
+ ${linkedPay.length?`<h3 class="h3">${esc(t('Linked payments'))}</h3><ul class="hist">${linkedPay.map(p=>`<li><button class="chip" data-open="payments|${esc(p.id)}">${esc(p.ref||'Payment')} · ${esc(fmtD(p.paidOn))} · ${esc(amt(p,'paid'))}</button></li>`).join('')}</ul>`:''}
+ ${m.actionable||linkedActs.length?`<h3 class="h3">${esc(t('Linked actions'))}</h3>${linkedActs.length?`<ul class="hist">${linkedActs.map(a=>`<li><button class="chip" data-open="actions|${esc(a.id)}"><i class="dot ${statusOf('actions',a).tone}"></i>${esc(a.title)} · ${esc(pName(a.owner))} · ${esc(fmtD(a.dueOn))}</button></li>`).join('')}</ul>`:''}${m.actionable&&canWrite('actions')?`<p><button class="btn ghost sm" id="dAct">+ ${esc(t('Create corrective action'))}</button></p>`:''}`:''}
+ ${m.qr?`<h3 class="h3">${esc(t('QR tag'))}</h3><div class="qr">${qrSvg(deepLink(mk,id))}<div><b>${esc(m.label(r))}</b><br><small style="color:var(--mute)">${esc(r.serial||'')}<br>${esc(deepLink(mk,id))}</small></div></div>`:''}
+ <dl class="kv" style="margin-top:18px"><dt>${esc(t('Created'))}</dt><dd>${esc(uName(r.createdBy))} · ${esc(fmtT(r.createdAt))}</dd>${r.updatedAt&&r.updatedAt!==r.createdAt?`<dt>${esc(t('Updated'))}</dt><dd>${esc(uName(r.updatedBy))} · ${esc(fmtT(r.updatedAt))}</dd>`:''}${r.approvedBy?`<dt>${esc(t('Approved by'))}</dt><dd>${esc(uName(r.approvedBy))}</dd>`:''}${r.sample?`<dt></dt><dd><span class="pill mute">${esc(t('Sample record'))}</span></dd>`:''}</dl>
+ ${hist.length?`<h3 class="h3">${esc(t('History'))}</h3><ul class="hist">${hist.map(h=>`<li>${esc(uName(h.by))} ${esc(t(h.action))}${Array.isArray(h.changes)&&h.changes.length?' — '+esc(h.changes.map(k=>t(fieldOf(mk,k)?.l||k)).join(', ')):''}${h.status?` <span class="pill ${{pending:'clay',approved:'ok',rejected:'bad'}[h.status]}">${esc(t(h.status[0].toUpperCase()+h.status.slice(1)))}</span>`:''}<br><small>${esc(fmtT(h.at))}</small></li>`).join('')}</ul>`:''}`;
+ let foot='';
+ const own=r.createdBy===S.uid;
+ if(S.role==='approver')foot=`<button class="btn ghost" id="dDel">${esc(t(editable?'Delete':'Request removal'))}</button>${mk==='licences'&&!r.superseded&&!chainNext?`<button class="btn ghost" id="dRen">${esc(t('Renew'))}</button>`:''}<button class="btn" id="dEdit">${esc(t(editable?'Edit':'Request change'))}</button>`;
+ else if(canWrite(mk)&&mk!=='sites'&&!pend)foot=m.direct?(own?`<button class="btn ghost" id="dDel">${esc(t('Delete'))}</button><button class="btn" id="dEdit">${esc(t('Edit'))}</button>`:''):`<button class="btn ghost" id="dDel">${esc(t('Request removal'))}</button>${mk==='licences'&&!r.superseded&&!chainNext?`<button class="btn ghost" id="dRen">${esc(t('Renew'))}</button>`:''}<button class="btn" id="dEdit">${esc(t('Request change'))}</button>`;
+ drawer(`<p style="margin:0 0 4px">${esc(MOD_ONE(mk))}</p><h2 id="dhT">${esc(m.label(r))}</h2>${s?`<p><span class="pill ${s.tone}">${esc(s.l)}</span></p>`:''}`,body,foot);
+ $('#dEdit')&&($('#dEdit').onclick=()=>openForm(mk,r));
+ $('#dDel')&&($('#dDel').onclick=()=>removeRecord(mk,r));
+ $('#dRen')&&($('#dRen').onclick=()=>openForm('licences',null,{...Object.fromEntries(m.fields.map(f=>[f.k,r[f.k]])),docs:[],renews:id,superseded:'',issued:r.expires||today(),expires:cycM(r.cycle)?addMonths(r.expires||today(),cycM(r.cycle)):'',notes:''}));
+ $('#dAct')&&($('#dAct').onclick=()=>openForm('actions',null,{title:(L==='zh'?'处理：':'Resolve: ')+m.label(r).slice(0,60),site:r.site||'',source:r.ref||m.label(r),srcMod:mk,srcId:id,owner:r.owner||'',dueOn:addDays(today(),30),state:'open'}));
+ document.querySelectorAll('#layer [data-open]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.open.split('|');openDetail(a,c)});
+ document.querySelectorAll('#layer [data-nv]').forEach(inp=>inp.onchange=()=>newVersion(mk,r,inp.dataset.nv,inp.files[0]));
+}
+function checklistView(r){const it=r.items||[];if(!it.length)return'—';return`<ul class="hist" style="margin-top:4px">${it.map(i=>`<li><span class="pill ${i.ok==='pass'?'ok':i.ok==='fail'?'bad':'mute'}">${esc(i.ok==='pass'?t('Pass'):i.ok==='fail'?(L==='zh'?'不合格':'Fail'):'N/A')}</span> ${esc(t(i.item))}${i.note?`<br><small>${esc(i.note)}</small>`:''}</li>`).join('')}</ul>`}
+async function newVersion(mk,r,oldId,file){if(!file)return;try{if(file.size>32*1048576)throw new Error(L==='zh'?'文件超过 32 MB':'That file is over 32 MB');const a=await assets.upload(file);const old=docsOf(r).find(d=>d.id===oldId);
+ const docs=docsOf(r).map(d=>d.id===oldId?{...d,superseded:true}:d);docs.push({id:a.id,name:file.name,size:file.size,type:file.type,at:Date.now(),by:S.uid,v:(old?.v||1)+1,label:old?.label||'',expires:old?.expires||''});
+ await db.collection(M[mk].col).doc(r.id).update(clean({docs,updatedAt:Date.now(),updatedBy:S.uid}));await audit('updated',mk,r.id,M[mk].label(r),['docs']);toast(t('Saved'));setTimeout(()=>openDetail(mk,r.id),300)}catch(e){toast(errMsg(e))}}
+
+/* ---------- form ---------- */
+function inputHTML(mk,f,v,all){
+ const id='f_'+f.k,ph=f.ph?` placeholder="${esc(f.ph)}"`:'',rq=f.req?' aria-required="true"':'';
+ if(f.t==='select'||f.t==='site'||f.t==='licence'||f.t==='fine'){
+  let o=f.t==='site'?S.data.sites.filter(s=>s.active!=='no'||s.id===v).sort((a,b)=>(a.code||'').localeCompare(b.code||'',undefined,{numeric:true})).map(s=>[s.id,s.name+(s.code?' ('+s.code+')':'')])
+   :f.t==='licence'?S.data.licences.filter(l=>!l.superseded||l.id===v).sort((a,b)=>(a.number||'').localeCompare(b.number||'')).map(l=>[l.id,l.number+' · '+siteName(l.site)])
+   :f.t==='fine'?S.data.fines.slice().sort((a,b)=>(b.issuedOn||'').localeCompare(a.issuedOn||'')).map(x=>[x.id,M.fines.label(x)+' · '+siteName(x.site)])
+   :(f.opts||[]).map(x=>Array.isArray(x)?[x[0],t(x[1])]:[x,t(x)]);
+  return`<select id="${id}"${rq}><option value="">${esc(t('Choose…'))}</option>${o.map(([a,b])=>`<option value="${esc(a)}" ${String(v??'')===String(a)?'selected':''}>${esc(b)}</option>`).join('')}</select>`}
+ if(f.t==='area')return`<textarea id="${id}"${ph}${rq}>${esc(v??'')}</textarea>`;
+ if(f.t==='files'){const cur=(Array.isArray(v)?v:[]).filter(d=>!d.superseded);
+  return`<div class="files" id="${id}_list">${cur.length?`<ul>${cur.map(d=>`<li><span><a href="/_blob/${esc(d.id)}" target="_blank" rel="noopener">${esc(d.name)}</a> <small>v${d.v||1}${d.expires?' · '+esc(fmtD(d.expires)):''}</small></span><button type="button" class="btn ghost sm" data-rm="${esc(d.id)}">${esc(t('Remove'))}</button></li>`).join('')}</ul>`:''}</div>
+  ${assets?`<div class="upl"><label class="btn ghost sm">${esc(t('Choose files'))}<input type="file" id="${id}" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.txt,.docx,.xlsx"></label><label class="btn ghost sm">${esc(t('Take photo'))}<input type="file" id="${id}_cam" accept="image/*" capture="environment"></label><span class="hint" id="${id}_n"></span></div><div class="sub" style="margin-top:8px;display:flex;flex-direction:column;gap:6px"><label for="${id}_exp" style="font-weight:400;font-size:13px;color:var(--mute)">${esc(t('Document expiry'))}</label><input type="date" id="${id}_exp"></div>`:`<span class="hint">${esc(L==='zh'?'您的角色无法上传文件。':'File upload isn\'t available for your access level.')}</span>`}`}
+ if(f.t==='person'){const p=pid(v);return`<div class="pp"><input id="${id}" autocomplete="off" value="${esc(p?pName(v):(v||''))}" ${p?`data-uid="${esc(p)}"`:''} placeholder="${esc(t('Type a name'))}"${rq}><ul hidden></ul></div>`}
+ if(f.t==='checklist'){const items=Array.isArray(v)&&v.length?v:(CHECKLISTS[all[f.tpl]]||[]).map(i=>({item:i,ok:'',note:''}));
+  return`<div class="ck" id="${id}">${items.map((it,i)=>`<div class="row"><span>${esc(t(it.item))}</span><span class="seg"><label class="p"><input type="radio" name="ck${i}" value="pass" ${it.ok==='pass'?'checked':''}>${esc(t('Pass'))}</label><label class="f"><input type="radio" name="ck${i}" value="fail" ${it.ok==='fail'?'checked':''}>${esc(L==='zh'?'不合格':'Fail')}</label><label><input type="radio" name="ck${i}" value="na" ${it.ok==='na'?'checked':''}>N/A</label></span><input type="text" placeholder="${esc(t('Notes'))}" value="${esc(it.note||'')}" data-item="${esc(it.item)}"></div>`).join('')||`<span class="hint">${esc(L==='zh'?'请先选择区域':'Choose an area first')}</span>`}</div>`}
+ const ty=f.t==='num'?'number" step="any" inputmode="decimal':f.t==='date'?'date':'text';
+ return`<input id="${id}" type="${ty}" value="${esc(v??'')}"${ph}${rq}${f.list?` list="dl_${f.k}"`:''}>${f.list?`<datalist id="dl_${f.k}">${f.list.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`;
+}
+function openForm(mk,rec,preset){
+ const m=M[mk],v=rec?{...rec}:{...(preset||{})};
+ if(!rec&&!preset){if(mk==='licences')v.kind=S.f.licences.tab==='sheq'?'sheq':'mine';if(mk==='payments'){v.kind=S.f.payments.tab==='fine'?'fine':'licence';v.currency='USD'}if(mk==='fines'){v.state='open';v.currency='USD'}if(mk==='compliance'){v.applicable='yes';v.state='compliant'}if(mk==='equipment')v.condition='Operational';if(mk==='assets')v.state='In use';if(mk==='sites')v.active='yes';if(mk==='actions')v.state='open';if(mk==='incidents'){v.investigation='open';v.occurredOn=today();v.reportedBy=S.uid?'u:'+S.uid:''}if(mk==='inspections'){v.date=today();v.inspector=S.uid?'u:'+S.uid:''}if(mk==='training')v.validity='12';if(mk==='works')v.dept=S.people[S.uid]?.dept||'';if(S.f[mk]?.site&&m.fields.some(f=>f.k==='site'))v.site=S.f[mk].site}
+ if(!rec&&preset&&mk==='licences')v.kind=v.kind||'mine';
+ const direct=isDirect(mk);
+ const body=`${!direct?`<p class="note">${esc(t('This goes to an approver first. It joins the register once approved.'))}</p>`:''}<form class="form" id="frm" novalidate>${m.fields.filter(f=>f.t!=='hidden').map(f=>`<div class="fld ${f.w?'w2':''}" data-k="${f.k}" ${f.show&&!f.show(v)?'hidden':''}><label for="f_${f.k}">${esc(t(f.l))}${f.req?' <i>*</i>':''}</label>${inputHTML(mk,f,v[f.k],v)}${f.hint?`<span class="hint">${esc(t(f.hint))}</span>`:''}<span class="err" hidden></span></div>`).join('')}</form>`;
+ drawer(`<p style="margin:0 0 4px">${esc(MOD_ONE(mk))}</p><h2 id="dhT">${esc(rec?(L==='zh'?'编辑 ':'Edit ')+m.label(rec):preset?.renews?t('Renew')+' '+(preset.number||''):(L==='zh'?'新建'+t(m.one):'New '+m.one.toLowerCase()))}</h2>`,body,`<button class="btn ghost" data-x>${esc(t('Cancel'))}</button><button class="btn" id="fSave">${esc(direct?t('Save'):t('Send for approval'))}</button>`);
+ document.querySelectorAll('#layer [data-x]').forEach(x=>x.onclick=closeLayer);
+ D={mk,rec,preset,touched:new Set(),removed:new Set(),hidden:Object.fromEntries(m.fields.filter(f=>f.t==='hidden').map(f=>[f.k,v[f.k]??'']))};
+ const frm=$('#frm');
+ frm.addEventListener('input',e=>{const k=e.target.id?.slice(2);if(!k||!fieldOf(mk,k))return;D.touched.add(k);const fl=e.target.closest('.fld');if(fl){fl.classList.remove('bad');const er=fl.querySelector('.err');if(er)er.hidden=true}onField(k)});
+ frm.addEventListener('change',e=>{const k=e.target.id?.slice(2);if(k&&fieldOf(mk,k))onField(k);if(e.target.type==='file'){const base=e.target.id.replace(/_cam$/,'');const n=(document.getElementById(base)?.files?.length||0)+(document.getElementById(base+'_cam')?.files?.length||0);const s=document.getElementById(base+'_n');if(s)s.textContent=n?(L==='zh'?`已选择 ${n} 个文件`:`${n} file${n>1?'s':''} selected`):''}});
+ frm.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){D.removed.add(b.dataset.rm);b.closest('li').remove()}});
+ frm.onsubmit=e=>{e.preventDefault();save()};
+ $('#fSave').onclick=save;
+ frm.querySelectorAll('.pp input').forEach(bindPerson);
+}
+function onField(k){
+ const m=M[D.mk],v=readForm();
+ m.fields.forEach(f=>{if(f.show){const el=document.querySelector(`.fld[data-k="${f.k}"]`);if(el)el.hidden=!f.show(v)}
+  if(f.t==='checklist'&&f.tpl===k&&!D.touched.has(f.k)){const box=$('#f_'+f.k);if(box){const tmp=document.createElement('div');tmp.innerHTML=inputHTML(D.mk,f,null,v);box.replaceWith(tmp.firstElementChild)}}});
+ if(m.auto){const o=m.auto(v,k)||{};for(const[a,b]of Object.entries(o)){if(b===undefined||D.touched.has(a))continue;const el=$('#f_'+a);if(el&&el.value!==String(b??'')){el.value=b??'';el.animate?.([{background:'var(--clay-bg)'},{background:'var(--panel)'}],{duration:900})}}}
+}
+function bindPerson(inp){
+ const ul=inp.nextElementSibling;
+ const show=async q=>{if(!user){ul.hidden=true;return}const hits=await user.search(q);if(document.activeElement!==inp)return;
+  ul.innerHTML=hits.map(h=>`<li><button type="button" data-u="${esc(h.id)}"><img alt="" src="${esc(h.avatarUrl)}"><span></span></button></li>`).join('');
+  ul.querySelectorAll('button').forEach((b,i)=>{b.querySelector('span').textContent=hits[i].name;b.onmousedown=ev=>{ev.preventDefault();inp.value=hits[i].name;inp.dataset.uid=hits[i].id;NAMES[hits[i].id]=hits[i].name;ul.hidden=true}});ul.hidden=!hits.length};
+ inp.addEventListener('focus',()=>show(''));inp.addEventListener('input',()=>{delete inp.dataset.uid;show(inp.value)});inp.addEventListener('blur',()=>setTimeout(()=>ul.hidden=true,150));
+}
+function readForm(){
+ const m=M[D.mk],o={};
+ for(const f of m.fields){const el=$('#f_'+f.k);
+  if(f.t==='hidden'){o[f.k]=D.hidden[f.k]??'';continue}
+  if(f.t==='files'){o[f.k]=docsOf(D.rec||D.preset||{}).filter(d=>!D.removed.has(d.id));continue}
+  if(f.t==='checklist'){o[f.k]=el?[...el.querySelectorAll('.row')].map((row,i)=>({item:row.querySelector('[data-item]').dataset.item,ok:row.querySelector('input[type=radio]:checked')?.value||'',note:row.querySelector('[data-item]').value.trim()})):[];continue}
+  if(!el){o[f.k]='';continue}
+  if(f.t==='num')o[f.k]=num(el.value);else if(f.t==='person')o[f.k]=el.dataset.uid?'u:'+el.dataset.uid:el.value.trim();else o[f.k]=el.value.trim()}
+ return o;
+}
+function validate(mk,v,rec){
+ const m=M[mk],errs={};
+ for(const f of m.fields){if(f.t==='hidden'||(f.show&&!f.show(v)))continue;const x=v[f.k];
+  if(f.req&&f.t!=='files'&&f.t!=='checklist'&&(x===''||x==null))errs[f.k]=t('Required');
+  if(f.t==='num'&&x!=null&&isNaN(x))errs[f.k]=t('Enter a number');
+  if(f.uniq&&x){const n=String(x).trim().toLowerCase();const clash=S.data[mk].some(r=>r.id!==rec?.id&&!r.superseded&&String(r[f.k]||'').trim().toLowerCase()===n)||pending().some(p=>p.mod===mk&&p.target!==rec?.id&&String(p.data?.[f.k]||'').trim().toLowerCase()===n);
+   if(clash&&!(mk==='licences'&&v.renews))errs[f.k]=t('This is already in use by another record')}}
+ const c=m.check?.(v);if(c&&!errs[c[0]])errs[c[0]]=t(c[1]);
+ return errs;
+}
+let saving=false;
+async function save(){
+ if(saving)return;const{mk,rec}=D,m=M[mk],v=readForm();
+ for(const f of m.fields)if(f.show&&!f.show(v)&&f.t!=='hidden')v[f.k]=f.t==='files'?[]:'';
+ const errs=validate(mk,v,rec);
+ document.querySelectorAll('#frm .fld').forEach(el=>{const e=errs[el.dataset.k];el.classList.toggle('bad',!!e);const s=el.querySelector('.err');if(s){s.hidden=!e;s.textContent=e||''}});
+ if(Object.keys(errs).length){document.querySelector('#frm .fld.bad')?.scrollIntoView({block:'center'});document.querySelector('#frm .fld.bad input,#frm .fld.bad select,#frm .fld.bad textarea')?.focus();return}
+ saving=true;const btn=$('#fSave');btn.disabled=true;btn.textContent=t('Saving…');
+ const direct=isDirect(mk);
+ try{
+  for(const f of m.fields.filter(f=>f.t==='files')){const files=[...(document.getElementById('f_'+f.k)?.files||[]),...(document.getElementById('f_'+f.k+'_cam')?.files||[])],exp=document.getElementById('f_'+f.k+'_exp')?.value||'';
+   for(const file of files){if(file.size>32*1048576)throw new Error(L==='zh'?'文件超过 32 MB':'That file is over 32 MB');const a=await assets.upload(file);v[f.k].push({id:a.id,name:file.name,size:file.size,type:file.type,at:Date.now(),by:S.uid,v:1,expires:exp})}}
+  if(direct){const id=await writeRecord(mk,rec?.id||null,v,rec||null);closeLayer();toast(rec?t('Saved'):t('Added'));if(!rec)setTimeout(()=>openDetail(mk,id),300)}
+  else{await request(mk,rec?'update':'create',rec?.id||null,v,rec);closeLayer();toast(t('Sent for approval'))}
+ }catch(e){toast(errMsg(e));btn.disabled=false;btn.textContent=t(direct?'Save':'Send for approval')}
+ saving=false;
+}
+
+/* ---------- writes ---------- */
+const mkRef=p=>{const d=new Date();return p+'-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.random().toString(36).slice(2,5).toUpperCase()};
+function diffKeys(mk,a,b){return M[mk].fields.map(f=>f.k).filter(k=>JSON.stringify(a?.[k]??'')!==JSON.stringify(b?.[k]??''))}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const chainBody=e=>JSON.stringify([e.at,e.by,e.action,e.mod,e.target,e.label,e.changes??null]);
+let auditQ=Promise.resolve();
+function audit(action,mk,target,label,changes){if(S.role!=='approver')return Promise.resolve();
+ auditQ=auditQ.then(async()=>{try{const prev=S.audit[0]?.hash||'genesis';const e={at:Math.max(Date.now(),(S.audit[0]?.at||0)+1),by:S.uid,action,mod:mk,target,label,changes:changes||null,prev};e.hash=await sha(prev+'|'+chainBody(e));
+  const ref=await db.collection('audit').add(clean(e));S.audit.unshift({id:ref.id,...e})}catch(err){}});return auditQ}
+async function verifyChain(){const all=[...S.audit,...S.auditOld].filter(e=>e.hash);if(!all.length){toast(`${t('Chain verified')} · 0 ${t('entries')}`);return}
+ const byPrev=new Map();for(const e of all){if(!byPrev.has(e.prev))byPrev.set(e.prev,[]);byPrev.get(e.prev).push(e)}
+ let cur=byPrev.has('genesis')?byPrev.get('genesis'):byPrev.get(all.slice().sort((a,b)=>a.at-b.at)[0].prev)||[];let n=0,bad=null,seen=new Set();
+ while(cur.length&&!bad){if(cur.length>1)cur.sort((a,b)=>a.at-b.at);const e=cur[0];if(seen.has(e.id))break;seen.add(e.id);
+  const h=await sha(e.prev+'|'+chainBody(e));if(h!==e.hash){bad=e;break}n++;cur=byPrev.get(e.hash)||[]}
+ if(!bad&&n<all.length)bad=all.find(e=>!seen.has(e.id));
+ if(bad)toast(`${t('Chain broken at')} ${fmtT(bad.at)} · ${bad.label||''}`);else toast(`${t('Chain verified')} · ${n} ${t('entries')}`)}
+async function loadOlder(){const oldest=Math.min(...[...S.audit,...S.auditOld].map(e=>e.at||Infinity));if(!isFinite(oldest))return;const b=$('#older');b.disabled=true;
+ try{const s=await db.collection('audit').where('at','<',oldest).orderBy('at','desc').limit(500).get();const rows=s.docs.map(d=>({id:d.id,...d.data()}));S.auditOld.push(...rows);if(!rows.length)b.textContent=L==='zh'?'没有更早的记录':'No older entries';else b.disabled=false;actFill()}catch(e){toast(errMsg(e));b.disabled=false}}
+async function writeRecord(mk,id,v,before,via){
+ const now=Date.now(),m=M[mk];
+ const data={...(before||{}),...v,updatedAt:now,updatedBy:S.uid};delete data.id;delete data.doc;
+ if(!before){data.createdAt=via?.at||now;data.createdBy=via?.by||S.uid;if(m.prefix)data.ref=mkRef(m.prefix)}
+ if(via){data.approvedBy=S.uid;data.requestedBy=via.by}
+ if(data.superseded==='')delete data.superseded;
+ const ref=id?db.collection(m.col).doc(id):db.collection(m.col).doc();
+ await ref.set(clean(data));
+ await audit(before?'updated':'created',mk,ref.id,m.label(data),before?diffKeys(mk,before,v):null);
+ if(mk==='licences'&&!before&&data.renews){const old=S.data.licences.find(x=>x.id===data.renews);if(old&&!old.superseded){await db.collection('licences').doc(old.id).update({superseded:true,updatedAt:now,updatedBy:S.uid});await audit('renewed','licences',old.id,old.number,null)}}
+ return ref.id;
+}
+async function ensurePerson(){if(S.uid&&!S.people[S.uid]){try{await db.doc('people/'+S.uid).set({dept:'',joined:Date.now()})}catch(e){}}}
+async function request(mk,action,target,data,before,reason){
+ if(!S.uid)throw new Error(L==='zh'?'无法识别您的身份':'Sign in to submit requests');
+ await ensurePerson();
+ const m=M[mk];
+ await db.collection('requests/'+S.uid+'/items').add(clean({mod:mk,action,target,label:m.label(data||before||{}),data:data||null,before:before?Object.fromEntries(m.fields.map(f=>[f.k,before[f.k]??null])):null,reason:reason||null,by:S.uid,at:Date.now(),status:'pending'}));
+}
+async function removeRecord(mk,r){
+ const m=M[mk];
+ const uses=mk==='sites'?REG.filter(k=>k!=='sites'&&k!=='payments').reduce((a,k)=>a+S.data[k].filter(x=>x.site===r.id).length,0):mk==='licences'?S.data.payments.filter(p=>p.licence===r.id).length+S.data.licences.filter(l=>l.renews===r.id).length:mk==='fines'?S.data.payments.filter(p=>p.fine===r.id).length:0;
+ if(uses){await modal({title:t('Can\'t delete this yet'),text:L==='zh'?`有 ${uses} 条记录关联到它。`:`${uses} other record${uses>1?'s are':' is'} linked to it. ${mk==='sites'?'Mark the site as not in operation instead.':'Delete or move those first.'}`,ok:'OK'});return}
+ if(!isDirect(mk)){const why=await modal({title:L==='zh'?'申请删除':'Ask to remove this record?',text:L==='zh'?'审批人会看到您的理由。':'An approver will see your reason before deciding.',ok:t('Request removal'),ask:L==='zh'?'理由（可选）':'Reason (optional)'});if(!why)return;
+  try{await request(mk,'delete',r.id,null,r,typeof why==='string'?why:null);closeLayer();toast(t('Sent for approval'))}catch(e){toast(errMsg(e))}return}
+ const ok=await modal({title:(L==='zh'?'删除 ':'Delete ')+m.label(r)+'?',text:L==='zh'?'删除后可在几秒内撤销，并会记入活动记录。':'You can undo for a few seconds, and the deletion is recorded in Activity.',ok:t('Delete'),danger:1});if(!ok)return;
+ try{await db.collection(m.col).doc(r.id).delete();await audit('deleted',mk,r.id,m.label(r));closeLayer();
+  const back={...r};delete back.id;toast((L==='zh'?'已删除 ':'Deleted ')+m.label(r),[t('Undo'),async()=>{try{await db.collection(m.col).doc(r.id).set(clean(back));await audit('restored',mk,r.id,m.label(r))}catch(e){toast(errMsg(e))}}])}catch(e){toast(errMsg(e))}
+}
+async function decide(key,status,btn){
+ const[by,id]=key.split('|'),p=(S.reqs[by]||[]).find(x=>x.id===id);if(!p)return;
+ if(p.by===S.uid){toast(t('Another approver must decide this'));return}
+ let note=null;
+ if(status==='rejected'){const n=await modal({title:L==='zh'?'驳回此申请？':'Reject this request?',text:L==='zh'?'提交人会看到您的意见。':'The contributor will see your note.',ok:t('Reject'),danger:1,ask:L==='zh'?'意见（可选）':'Note (optional)'});if(!n)return;note=typeof n==='string'?n:null}
+ btn.disabled=true;
+ try{let result=null;const m=M[p.mod];
+  if(status==='approved'){
+   if(p.action==='create'){const dupe=m.fields.find(f=>f.uniq&&p.data[f.k]&&S.data[p.mod].some(r=>!r.superseded&&String(r[f.k]||'').toLowerCase()===String(p.data[f.k]).toLowerCase()));if(dupe&&!(p.mod==='licences'&&p.data.renews))throw new Error((L==='zh'?'已存在相同的':'Another record already uses this ')+t(dupe.l).toLowerCase());result=await writeRecord(p.mod,null,p.data,null,p)}
+   else{const cur=S.data[p.mod].find(r=>r.id===p.target);if(!cur)throw new Error(t('That record no longer exists'));
+    if(p.action==='update')result=await writeRecord(p.mod,p.target,p.data,cur,p);
+    else{await db.collection(m.col).doc(p.target).delete();await audit('deleted',p.mod,p.target,m.label(cur));result=p.target}}}
+  else await audit('rejected',p.mod,p.target,p.label,null);
+  if(status==='approved')await audit('approved',p.mod,result||p.target,p.label,null);
+  await db.doc(`requests/${by}/items/${id}`).update(clean({status,decidedBy:S.uid,decidedAt:Date.now(),note,result}));
+  toast(status==='approved'?(L==='zh'?'已批准':'Approved and added to the register'):(L==='zh'?'已驳回':'Rejected'));
+ }catch(e){toast(errMsg(e));btn.disabled=false}
+}
+async function withdraw(id){const ok=await modal({title:L==='zh'?'撤回此申请？':'Withdraw this request?',ok:t('Withdraw')});if(!ok)return;try{await db.doc(`requests/${S.uid}/items/${id}`).delete();toast(t('Withdrawn'))}catch(e){toast(errMsg(e))}}
+async function clearSamples(){
+ const list=REG.flatMap(k=>S.data[k].filter(r=>r.sample&&k!=='sites').map(r=>[k,r]));
+ const ok=await modal({title:L==='zh'?'清除示例记录？':'Remove all sample records?',text:L==='zh'?`将删除 ${list.length} 条示例记录，站点保留。`:`${list.length} sample records will be deleted. Sites and anything people have entered stay.`,ok:t('Remove'),danger:1});if(!ok)return;
+ let n=0;for(const[k,r]of list){try{await db.collection(M[k].col).doc(r.id).delete();n++}catch(e){}}
+ await audit('deleted','sites','sample',`${n} sample records`);toast(L==='zh'?`已清除 ${n} 条`:`Removed ${n} sample records`);
+}
+
+/* ---------- export, labels ---------- */
+const csvQ=v=>{const s=String(v??'');return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+async function exportCSV(r){
+ let head,rows;
+ if(r==='activity'){head=['When','Who','Action','Register','Record','Changes','Hash'];rows=actFiltered().map(x=>[new Date(x.at).toISOString(),uName(x.by),x.action,M[x.mod]?.title||x.mod,x.label,Array.isArray(x.changes)?x.changes.join(' '):x.changes||'',x.hash||''])}
+ else{const m=M[r],keys=[...(m.prefix?['ref']:[]),...m.fields.filter(f=>f.t!=='files'&&f.t!=='hidden'&&f.t!=='checklist').map(f=>f.k),...(r==='inspections'?['score']:[])];head=[...keys.map(k=>colLabel(r,k)),'Status','Created by','Created'];rows=rowsFor(r).map(x=>[...keys.map(k=>plain(r,x,k).replace(/^—$/,'')),statusOf(r,x)?.l||'',uName(x.createdBy),x.createdAt?new Date(x.createdAt).toISOString():''])}
+ const csv='\ufeff'+[head,...rows].map(a=>a.map(csvQ).join(',')).join('\r\n');
+ try{await dl.save({filename:`chenxi-${r}-${today()}.csv`,data:csv})}catch(e){if(e?.code!=='declined')toast(e?.message||'Could not save the file')}
+}
+async function qrLabels(mk){const rows=rowsFor(mk);if(!rows.length)return toast(t('Nothing here yet'));
+ const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>QR labels</title><style>body{font:12px/1.3 Inter,system-ui,sans-serif;margin:10mm}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.l{border:1px solid #ccc;border-radius:4px;padding:4mm;display:flex;gap:4mm;align-items:center;break-inside:avoid}.l svg{width:28mm;height:28mm;flex:none}b{display:block;font-size:13px}small{color:#555;display:block}</style></head><body><div class="g">${rows.map(r=>`<div class="l">${qrSvg(deepLink(mk,r.id))}<div><b>${esc(M[mk].label(r))}</b><small>${esc(r.serial||'')}</small><small>${esc(siteName(r.site))}</small><small>Chenxi SHE</small></div></div>`).join('')}</div></body></html>`;
+ try{await dl.save({filename:`chenxi-${mk}-labels-${today()}.html`,data:html})}catch(e){if(e?.code!=='declined')toast(e?.message||'Could not save the file')}}
+
+/* ---------- import ---------- */
+function parseCSV(txt){const rows=[];let row=[],cur='',q=false;txt=txt.replace(/^\ufeff/,'');
+ for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}
+ if(cur!==''||row.length){row.push(cur);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()!==''))}
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+function parseDate(s){s=String(s||'').trim();if(!s)return'';let m;if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return`${m[1]}-${pad(m[2])}-${pad(m[3])}`;if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))return`${m[3]}-${pad(m[2])}-${pad(m[1])}`;const d=new Date(s);return isNaN(d)?null:iso(d)}
+function coerce(mk,f,raw,opts){const s=String(raw??'').trim();if(s==='')return{v:f.t==='num'?null:''};
+ if(f.t==='num'){const n=Number(s.replace(/[$,\s]|ZiG/g,''));return isNaN(n)?{err:t('Enter a number')}:{v:n}}
+ if(f.t==='date'){const d=parseDate(s);return d===null?{err:L==='zh'?'日期格式无法识别':'Unrecognised date'}:{v:d}}
+ if(f.t==='site'){const n=norm(s);let site=S.data.sites.find(x=>norm(x.code)===n||norm(x.name)===n||norm(x.name).startsWith(n));if(!site&&opts.newSites){site=opts.newSites.find(x=>norm(x.name)===n)||(opts.newSites.push({name:s,code:s.slice(0,6).toUpperCase()}),opts.newSites[opts.newSites.length-1])}return site?{v:site.id||('new:'+site.name)}:{err:(L==='zh'?'未知站点：':'Unknown site: ')+s}}
+ if(f.t==='licence'){const l=S.data.licences.find(x=>norm(x.number)===norm(s));return l?{v:l.id}:{err:(L==='zh'?'未知许可证：':'Unknown licence: ')+s}}
+ if(f.t==='fine'){const x=S.data.fines.find(x=>norm(x.ref)===norm(s));return x?{v:x.id}:{err:(L==='zh'?'未知罚款：':'Unknown fine: ')+s}}
+ if(f.t==='select'){const o=(f.opts||[]).map(x=>Array.isArray(x)?x:[x,x]).find(([a,b])=>norm(a)===norm(s)||norm(b)===norm(s)||norm(t(b))===norm(s)||norm(b).startsWith(norm(s)));return o?{v:String(o[0])}:{err:(L==='zh'?'无效选项：':'Not an option: ')+s}}
+ return{v:s}}
+function openImport(mk){const m=M[mk],fields=m.fields.filter(f=>!['files','hidden','checklist'].includes(f.t));
+ drawer(`<p style="margin:0 0 4px">${esc(t(m.title))}</p><h2 id="dhT">${esc(t('Import CSV'))}</h2>`,`<div class="imp"><div class="upl"><label class="btn ghost">${esc(t('Choose a CSV file'))}<input type="file" id="impF" accept=".csv,text/csv" style="position:absolute;inset:0;opacity:0"></label></div><div id="impM" style="margin-top:16px"></div><div id="impP" style="margin-top:16px"></div></div>`,`<button class="btn ghost" data-x>${esc(t('Cancel'))}</button><button class="btn" id="impGo" disabled>${esc(t('Import'))}</button>`);
+ document.querySelectorAll('#layer [data-x]').forEach(x=>x.onclick=closeLayer);
+ let rows=[],head=[],map={};
+ const aliases={number:['licence id','licenceid','license','licence number'],site:['operation','site location','operation site','site'],permitType:['permit type','licence / permit type','type'],authority:['issuing authority','issued by'],cycle:['renewal cycle','cycle','frequency'],fee:['licence fee','fee'],issued:['issue date','issued'],expires:['expiry date','expiry','expires'],paid:['amount paid'],due:['licence fee','amount due','fee'],paidOn:['date paid','paid on'],receipt:['receipt no','receipt'],periodStart:['payment period start','period start'],nextDue:['next payment due','next due'],amount:['fine amount','fine amount (usd)','amount'],dueOn:['due date','pay by'],description:['description'],state:['status'],owner:['owner','responsible person'],requirement:['requirement'],category:['category','category/type','type'],reviewDate:['expiry/review date','review date','next review'],lastChecked:['last checked'],evidenceRef:['evidence/ref','evidence'],name:['equipment name','asset name','name'],lastInspection:['last inspection'],nextInspection:['next inspection due','next inspection'],condition:['current status','status'],serial:['serial number','serial','identifier','registration'],make:['manufacturer','make'],holder:['assigned to','responsible person'],dept:['department'],kind:['register','type'],person:['person','employee','name'],course:['course','training'],completedOn:['completed','date completed'],occurredOn:['date','occurred'],title:['title','task title'],notes:['notes','comments','remarks']};
+ const guess=(f)=>{const cands=[f.l,f.k,...(aliases[f.k]||[])].map(norm);let i=head.findIndex(h=>cands.includes(norm(h)));if(i<0)i=head.findIndex(h=>cands.some(c=>c&&norm(h).includes(c)));return i};
+ const preview=()=>{const opts={newSites:$('#impNS')?.checked?[]:null},skip=$('#impSk')?.checked;let okN=0,badN=0;const out=[];
+  for(const r of rows){const v={},errs=[];for(const f of fields){const i=map[f.k];const c=i==null||i<0?{v:f.t==='num'?null:''}:coerce(mk,f,r[i],opts);if(c.err)errs.push(`${t(f.l)}: ${c.err}`);v[f.k]=c.v??''}
+   if(mk==='licences'&&!v.kind)v.kind='mine';if(mk==='payments'&&!v.kind)v.kind=v.fine?'fine':'licence';if(!v.currency&&fields.some(f=>f.k==='currency'))v.currency='USD';
+   if(mk==='fines'&&!v.state)v.state='open';if(mk==='compliance'){v.applicable=v.applicable||'yes';v.state=v.state||'compliant'}if(mk==='equipment'&&!v.condition)v.condition='Operational';if(mk==='assets'&&!v.state)v.state='In use';if(mk==='actions'&&!v.state)v.state='open';if(mk==='incidents'&&!v.investigation)v.investigation='open';
+   const ve=validate(mk,v,null);for(const[k,e]of Object.entries(ve))if(!(k==='site'&&String(v.site).startsWith('new:')))errs.push(`${t(fieldOf(mk,k).l)}: ${e}`);
+   const dupIn=out.filter(o=>!o.errs.length).some(o=>fields.some(f=>f.uniq&&v[f.k]&&norm(o.v[f.k])===norm(v[f.k])));if(dupIn)errs.push(L==='zh'?'文件内重复':'Duplicate within the file');
+   if(errs.length)badN++;else okN++;out.push({v,errs})}
+  D.imp={out,opts};$('#impGo').disabled=!okN||(badN&&!skip);
+  $('#impP').innerHTML=`<p class="sum"><b>${rows.length}</b> ${t('Rows')} · <span style="color:var(--ok)">${okN} ${t('ready')}</span>${badN?` · <span style="color:var(--bad)">${badN} ${t('with errors')}</span>`:''}${opts.newSites?.length?` · ${opts.newSites.length} ${L==='zh'?'个新站点':'new sites'}`:''}</p><div class="card scroll"><table><thead><tr>${fields.slice(0,6).map(f=>`<th>${esc(t(f.l))}</th>`).join('')}<th></th></tr></thead><tbody>${out.slice(0,12).map(o=>`<tr class="${o.errs.length?'bad':''}" style="cursor:default">${fields.slice(0,6).map(f=>`<td>${esc(plain(mk,{...o.v,site:String(o.v.site).startsWith('new:')?'':o.v.site},f.k))}${f.k==='site'&&String(o.v.site).startsWith('new:')?esc(o.v.site.slice(4))+' (new)':''}</td>`).join('')}<td style="color:var(--bad)">${esc(o.errs.join('; '))}</td></tr>`).join('')}</tbody></table></div>`};
+ $('#impF').onchange=async e=>{const file=e.target.files[0];if(!file)return;const all=parseCSV(await file.text());head=all[0]||[];rows=all.slice(1);map={};fields.forEach(f=>map[f.k]=guess(f));
+  $('#impM').innerHTML=`<div class="map"><b>${esc(t('Field'))}</b><b>${esc(t('Column in your file'))}</b>${fields.map(f=>`<span>${esc(t(f.l))}${f.req?' <i style="color:var(--clay);font-style:normal">*</i>':''}</span><select data-map="${f.k}"><option value="-1">${esc(t('Ignore'))}</option>${head.map((h,i)=>`<option value="${i}" ${map[f.k]===i?'selected':''}>${esc(h)}</option>`).join('')}</select>`).join('')}</div><p style="margin:12px 0 0;display:flex;gap:16px;flex-wrap:wrap"><label class="sw"><input type="checkbox" id="impSk" checked>${esc(t('Skip rows with errors'))}</label>${fields.some(f=>f.t==='site')?`<label class="sw"><input type="checkbox" id="impNS">${esc(t('Create missing sites'))}</label>`:''}</p>`;
+  $('#impM').querySelectorAll('[data-map]').forEach(s=>s.onchange=()=>{map[s.dataset.map]=Number(s.value);preview()});$('#impSk').onchange=preview;$('#impNS')&&($('#impNS').onchange=preview);preview()};
+ $('#impGo').onclick=async()=>{const{out,opts}=D.imp||{};if(!out)return;const b=$('#impGo');b.disabled=true;let n=0;
+  try{const siteIds={};for(const s of opts.newSites||[]){const id=await writeRecord('sites',null,{code:s.code,name:s.name,region:'',active:'yes'},null);siteIds[s.name]=id}
+   for(const o of out){if(o.errs.length)continue;const v={...o.v};if(String(v.site).startsWith('new:'))v.site=siteIds[v.site.slice(4)]||'';if(fields.some(f=>f.t==='files'))v.docs=[];b.textContent=`${t('Importing…')} ${++n}`;await writeRecord(mk,null,v,null)}
+   await audit('imported',mk,'import',`${n} ${t(m.title).toLowerCase()}`,null);closeLayer();toast(`${t('Imported')} ${n}`)}catch(e){toast(errMsg(e));b.disabled=false;b.textContent=t('Import')}};
+ D={mk,imp:null,touched:new Set(),removed:new Set(),hidden:{}};
+}
+
+/* ---------- keep an open form across new versions ---------- */
+const HOT=window.claude?.hot;let restore=null;
+HOT?.snapshot?.(()=>D&&D.mk&&!D.imp&&$('#frm')?{mk:D.mk,id:D.rec?.id||null,preset:D.preset||null,v:readForm()}:{});
+if(HOT?.ready)HOT.ready(d=>{restore=d?.mk?d:null});
+function doRestore(){if(!restore)return;const r=restore;restore=null;if(!M[r.mk])return;const rec=r.id?S.data[r.mk].find(x=>x.id===r.id):null;openForm(r.mk,rec,r.preset||undefined);
+ for(const[k,val]of Object.entries(r.v||{})){const el=$('#f_'+k);if(!el||el.type==='file'||val==null||typeof val==='object')continue;if(String(val).startsWith('u:')){el.dataset.uid=val.slice(2);el.value=pName(val)}else el.value=val}}
+
+/* ---------- boot ---------- */
+function banner(h){$('#banner').innerHTML=h?`<p class="note">${h}</p>`:''}
+async function boot(){
+ shell();route();
+ const C=window.claude;
+ if(!C?.use){banner(esc(L==='zh'?'请在 claude.ai 中打开此页面以使用数据。':'Open this page on claude.ai to load and save data.'));return}
+ [db,user,assets,dl]=await Promise.all(['db','user','assets','downloads'].map(n=>C.use(n).catch(()=>null)));
+ if(!db){banner(esc(L==='zh'?'请登录后查看登记册。':'Sign in to see the registers.'));return}
+ if(user){S.uid=await user.id();const me=await user.me();if(await user.canEdit())S.role='approver';else{const w=await user.can('data.write');S.role=w===false?'viewer':'contributor'}
+  if(me)$('#me').innerHTML=`<img alt="" src="${esc(me.avatarUrl)}"><span></span>`,$('#me span').textContent=me.name||'You';if(S.uid)NAMES[S.uid]=me.name||'You'}
+ else S.role='contributor';
+ shell();build();
+ const slow=setTimeout(()=>{if(!S.ready)banner(esc(L==='zh'?'暂时无法连接数据，正在重试…':'The registers can\'t be reached yet. Still trying…'))},10000);
+ const fail=e=>{if(e?.code==='revoked')banner(esc(L==='zh'?'连接已断开。':'This page lost its connection to the data.'));else banner(esc(errMsg(e)))};
+ for(const k of REG)db.collection(M[k].col).onSnapshot(s=>{S.data[k]=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded[k]=true;if(!s.metadata.fromCache&&!S.ready&&REG.every(x=>S.loaded[x])){S.ready=true;clearTimeout(slow);banner('');setTimeout(doRestore,0)}schedule()},fail);
+ db.collection('audit').orderBy('at','desc').limit(500).onSnapshot(s=>{S.audit=s.docs.map(d=>({id:d.id,...d.data()}));schedule()},()=>{});
+ db.doc('settings/config').onSnapshot(s=>{if(s.exists)Object.assign(CFG,s.data());if(S.route==='sites'||S.route==='approvals')build();else schedule()},()=>{});
+ const subs={};
+ const watch=uid=>{if(subs[uid]||Object.keys(subs).length>=48)return;subs[uid]=db.collection('requests/'+uid+'/items').onSnapshot(s=>{S.reqs[uid]=s.docs.map(d=>({id:d.id,...d.data()}));schedule()},()=>{})};
+ if(S.uid)watch(S.uid);
+ db.collection('people').onSnapshot(s=>{S.people={};s.docs.forEach(d=>{S.people[d.id]=d.data();watch(d.id)});schedule()},()=>{});
+}
+boot();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"ref": "PAY-260112-P3", "licence": "ml0412", "paidOn": "2026-01-12", "method": "Bank transfer", "due": 4500, "paid": 4500, "receipt": "R-10077", "periodStart": "2026-01-15", "nextDue": "2027-01-15", "notes": "", "sample": true, "createdAt": 1796232137339, "updatedAt": 1796232137339, "createdBy": null, "docs": [], "currency": "USD", "fx": null, "kind": "licence", "fine": ""}
